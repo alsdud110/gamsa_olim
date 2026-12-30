@@ -121,12 +121,6 @@ class AppState extends ChangeNotifier {
   }
 
   // 설정
-  bool get onboarded => _prefs.getBool('onboarded') ?? false;
-  Future<void> finishOnboarding() async {
-    await _prefs.setBool('onboarded', true);
-    notifyListeners();
-  }
-
   /// 알림 시각(자정부터 분). null 이면 꺼짐
   int? get reminder => _prefs.getInt('reminder');
   Future<void> setReminder(int? minutes) async {

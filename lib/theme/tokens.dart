@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-/// 작은 기도서: 흰 종이, 명조로 앉힌 말씀, 절기를 따라 바뀌는 한 가지 색(season.dart).
+/// 작은 기도서: 등불빛 종이와 밤색 잉크, 명조로 앉힌 말씀, 창가의 필름 사진(photo.dart). 달력은 절기 색(season.dart).
 abstract final class AppColors {
-  static const ink = Color(0xFF1E231F);
-  static const inkSoft = Color(0xFF4C544E);
-  static const inkFaint = Color(0xFF6B736D);
-  static const paper = Color(0xFFF8F8F5);
-  static const onInk = Color(0xFFFFFFFF);
-  static const card = Color(0xFFFFFFFF);
-  static const line = Color(0xFFD9DCD5);
+  static const ink = Color(0xFF33231A);
+  static const inkSoft = Color(0xFF5F4A3C);
+  static const inkFaint = Color(0xFF7A6251);
+  static const paper = Color(0xFFFBF3E6);
+  static const onInk = Color(0xFFFFF8EC);
+  static const card = Color(0xFFFFFBF4);
+  static const line = Color(0xFFE6D8C3);
   static const danger = Color(0xFF9A2F24);
 }
 
@@ -18,7 +18,7 @@ abstract final class AppSpace {
 
 /// 간격이 아닌 고정 크기. 누르는 자리는 tap 이상
 abstract final class AppSize {
-  static const radius = 4.0, icon = 20.0, tap = 48.0, button = 56.0, number = 40.0, wheel = 200.0;
+  static const radius = 10.0, icon = 20.0, tap = 48.0, button = 56.0, number = 40.0, wheel = 200.0, photoGap = 184.0;
 }
 
 abstract final class AppText {
@@ -33,8 +33,6 @@ abstract final class AppText {
   static final verseMedium = verse.copyWith(fontSize: 20, letterSpacing: 0);
   static final verseSmall = verse.copyWith(fontSize: 16, letterSpacing: 0);
 
-  /// 온보딩의 알림 시각
-  static final clock = numeral.copyWith(fontSize: 64, letterSpacing: -1.2);
   static const numeral = TextStyle(fontFamily: serif, fontSize: 32, fontWeight: FontWeight.w800, height: 1.1, color: AppColors.ink);
   static const title = TextStyle(fontFamily: serif, fontSize: 28, fontWeight: FontWeight.w800, height: 1.4, letterSpacing: -.8, color: AppColors.ink);
   static const headline = TextStyle(fontFamily: serif, fontSize: 20, fontWeight: FontWeight.w800, height: 1.4, letterSpacing: -.4, color: AppColors.ink);
@@ -47,12 +45,12 @@ abstract final class AppText {
 }
 
 ThemeData buildTheme() {
-  final base = ThemeData(useMaterial3: true, colorSchemeSeed: const Color(0xFF2F4B3C), fontFamily: AppText.family);
+  final base = ThemeData(useMaterial3: true, colorSchemeSeed: const Color(0xFFB9702F), fontFamily: AppText.family);
   return base.copyWith(
     scaffoldBackgroundColor: AppColors.paper,
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
-    textSelectionTheme: const TextSelectionThemeData(cursorColor: AppColors.ink, selectionHandleColor: AppColors.ink, selectionColor: Color(0x332F4B3C)),
+    textSelectionTheme: const TextSelectionThemeData(cursorColor: AppColors.ink, selectionHandleColor: AppColors.ink, selectionColor: Color(0x44D9974A)),
     textTheme: base.textTheme.apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
   );
 }

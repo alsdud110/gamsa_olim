@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
-import 'screens/onboarding.dart';
 import 'screens/shell.dart';
 import 'theme/tokens.dart';
 
@@ -32,7 +31,7 @@ class GamsaOlim extends StatelessWidget {
       locale: const Locale('ko'),
       supportedLocales: const [Locale('ko')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: Builder(builder: (c) => AppScope.of(c).onboarded ? const Shell() : const Onboarding()),
+      home: const Shell(),
     ),
   );
 }

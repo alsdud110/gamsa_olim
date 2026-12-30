@@ -2,13 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../data/journal.dart';
+import '../theme/photo.dart';
 import '../theme/season.dart';
 import '../theme/tokens.dart';
 import '../ui/line_break.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/text_anim.dart';
+import '../ui/photo_field.dart';
 import 'entry_page.dart';
+import 'settings.dart';
 
 class Today extends StatefulWidget {
   const Today({super.key, required this.day});
@@ -84,21 +87,71 @@ class _TodayState extends State<Today> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context), entry = app.today;
+    final app = AppScope.of(context), entry = app.today, done = entry != null && !_editing;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.xl, AppSpace.xl, AppSpace.xxxl),
+      padding: EdgeInsets.zero,
       children: [
-        Text('${koDate(widget.day)}  ${Season.of(widget.day).label}', style: AppText.label),
-        const SizedBox(height: AppSpace.sm),
-        if (entry != null && !_editing) ..._done(app, entry) else ..._form(entry),
+        _photo(app, done ? entry : null),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, AppSpace.xxxl),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: done ? _done(entry) : _form(entry)),
+        ),
       ],
     );
   }
 
+  /// 사진이 있는 윗면. 쓰는 동안은 지금 시간의 방이, 말씀을 받은 뒤에는 말씀의 풍경이 나온다
+  Widget _photo(AppState app, Entry? e) {
+    final v = e == null ? null : app.verse(e.verse), photo = v == null ? Photo.at(DateTime.now()) : Photo.of(v), on = photo.on;
+    final gap = MediaQuery.textScalerOf(context).scale(AppSize.photoGap);
+    return AnnotatedRegion(
+      value: photo.bars,
+      child: PhotoField(
+        photo: photo,
+        alignment: v == null ? Alignment.bottomRight : Alignment.bottomCenter,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, 0),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(child: FlowText('${koDate(widget.day)}  ${Season.of(widget.day).label}', style: AppText.label.copyWith(color: on))),
+                IconButton(
+                  tooltip: '설정',
+                  style: IconButton.styleFrom(backgroundColor: AppColors.paper),
+                  onPressed: () => SubPage.open(context, const Settings()),
+                  icon: const Icon(Icons.settings_outlined, size: AppSize.icon, color: AppColors.ink),
+                ),
+              ]),
+              const SizedBox(height: AppSpace.sm),
+              if (v == null) ...[
+                LineStagger(children: [for (final s in ['오늘 감사한 일', '세 가지']) FlowText(s, style: AppText.title.copyWith(color: on))]),
+                const SizedBox(height: AppSize.photoGap),
+              ] else
+                Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date))),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const SizedBox(height: AppSpace.lg, width: double.infinity),
+                      FlowText(v.text, style: AppText.verse.copyWith(color: on)),
+                      const SizedBox(height: AppSpace.lg),
+                      Text(fullRef(v.ref), style: AppText.headline.copyWith(color: on)),
+                      const SizedBox(height: AppSpace.md),
+                      Text(e!.prayer.isEmpty ? '묵상하고 기도 적기' : '말씀과 기도 다시 보기', style: AppText.label.copyWith(color: on, decoration: TextDecoration.underline, decorationColor: on)),
+                      SizedBox(height: gap),
+                    ]),
+                  ),
+                ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   List<Widget> _form(Entry? entry) => [
-    const LineStagger(children: [FlowText('오늘 감사한 일', style: AppText.title), FlowText('세 가지', style: AppText.title)]),
-    const SizedBox(height: AppSpace.xl),
-    const Hairline(),
     for (var i = 0; i < 3; i++) ...[
       GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -129,7 +182,7 @@ class _TodayState extends State<Today> {
     ],
     const SizedBox(height: AppSpace.xl),
     MainButton(
-      '말씀 찾기',
+      '감사 올리기',
       onTap: _busy ? null : _find,
       child: _busy
           ? Row(mainAxisSize: MainAxisSize.min, children: [
@@ -142,37 +195,11 @@ class _TodayState extends State<Today> {
     if (_editing && !_busy) Center(child: TextAction('그만두기', color: AppColors.inkSoft, onTap: () => setState(() => _editing = false))),
   ];
 
-  List<Widget> _done(AppState app, Entry e) {
-    final v = app.verse(e.verse), season = Season.of(e.day);
-    return [
-      const FlowText('오늘 받은 말씀', style: AppText.title),
-      const SizedBox(height: AppSpace.xl),
-      if (v != null)
-        Semantics(
-          button: true,
-          child: GestureDetector(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date))),
-            child: VerseField(
-              season: season,
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpace.xl),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  FlowText(v.text, style: AppText.verseMedium.copyWith(color: season.onField)),
-                  const SizedBox(height: AppSpace.lg),
-                  Text(fullRef(v.ref), style: AppText.label.copyWith(color: season.onField)),
-                  const SizedBox(height: AppSpace.xl),
-                  Text(e.prayer.isEmpty ? '묵상하고 기도 적기' : '말씀과 기도 다시 보기', style: AppText.label.copyWith(color: season.onField, decoration: TextDecoration.underline, decorationColor: season.onField)),
-                ]),
-              ),
-            ),
-          ),
-        ),
-      const SizedBox(height: AppSpace.sm),
-      for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
-      TextAction('감사 고쳐 쓰기', color: AppColors.inkSoft, onTap: () {
-        _fill(e.items);
-        setState(() => _editing = true);
-      }),
-    ];
-  }
+  List<Widget> _done(Entry e) => [
+    for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
+    TextAction('감사 고쳐 쓰기', color: AppColors.inkSoft, onTap: () {
+      _fill(e.items);
+      setState(() => _editing = true);
+    }),
+  ];
 }

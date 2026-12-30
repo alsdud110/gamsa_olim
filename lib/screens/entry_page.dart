@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../data/journal.dart';
 import '../engine/engine.dart';
+import '../theme/photo.dart';
 import '../theme/season.dart';
 import '../theme/tokens.dart';
 import '../ui/line_break.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/text_anim.dart';
+import '../ui/photo_field.dart';
 import 'share_sheet.dart';
 import 'support.dart';
 
@@ -80,60 +82,62 @@ class _EntryPageState extends State<EntryPage> {
     final app = AppScope.of(context), e = app.entryOn(DateTime.parse(widget.date));
     final v = e == null ? null : app.verse(e.verse);
     if (e == null || v == null) return const Scaffold(body: SizedBox());
-    final season = Season.of(e.day), on = season.onField, found = widget.found;
+    final photo = Photo.of(v), on = photo.on, found = widget.found;
     final links = found?.level == Level.normal ? found!.links[v.ref] ?? const <int>[] : const <int>[];
     return PopScope(
       onPopInvokedWithResult: (_, _) => _entry == null ? null : _savePrayer(),
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: on == AppColors.ink ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+        value: photo.bars,
         child: Scaffold(
           body: ListView(padding: EdgeInsets.zero, children: [
-            VerseField(
-              season: season,
+            PhotoField(
+              photo: photo,
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: MediaQuery.sizeOf(context).height * .68),
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, AppSpace.sm),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         TextAction('닫기', color: on, onTap: () => Navigator.of(context).pop()),
                         const SizedBox(width: AppSpace.lg),
-                        Flexible(child: FlowText('${koDate(e.day)}  ${season.label}', textAlign: TextAlign.end, style: AppText.label.copyWith(color: on))),
+                        Flexible(child: FlowText('${koDate(e.day)}  ${Season.of(e.day).label}', textAlign: TextAlign.end, style: AppText.label.copyWith(color: on))),
                       ]),
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: AppSpace.xxl),
+                        padding: EdgeInsets.only(top: AppSpace.xxl, bottom: MediaQuery.textScalerOf(context).scale(AppSize.photoGap)),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           if (found != null) BlurInText(v.text.keepAll, key: ValueKey(v.ref), style: _verseStyle(v.text, on)) else FlowText(v.text, style: _verseStyle(v.text, on)),
                           const SizedBox(height: AppSpace.xl),
                           FlowText(fullRef(v.ref), style: AppText.headline.copyWith(color: on)),
                         ]),
                       ),
-                      Wrap(spacing: AppSpace.xl, children: [
-                        TextAction(
-                          app.isFavorite(v.ref) ? '간직함' : '간직하기',
-                          color: on,
-                          icon: SpringPop(active: app.isFavorite(v.ref), child: Icon(app.isFavorite(v.ref) ? Icons.bookmark : Icons.bookmark_border, size: AppSize.icon, color: on)),
-                          onTap: () => app.toggleFavorite(v.ref),
-                        ),
-                        TextAction('카드로 나누기', color: on, onTap: () => showVerseCard(context, v, season)),
-                        if (found != null && found.ranking.length > 1) TextAction('다른 말씀', color: on, onTap: _another),
-                      ]),
                     ]),
                   ),
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.xl, AppSpace.xl, AppSpace.xxxl),
+              padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, AppSpace.xxxl),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Wrap(spacing: AppSpace.xl, children: [
+                  TextAction(
+                    app.isFavorite(v.ref) ? '간직함' : '간직하기',
+                    color: AppColors.ink,
+                    icon: SpringPop(active: app.isFavorite(v.ref), child: Icon(app.isFavorite(v.ref) ? Icons.bookmark : Icons.bookmark_border, size: AppSize.icon, color: AppColors.ink)),
+                    onTap: () => app.toggleFavorite(v.ref),
+                  ),
+                  TextAction('카드로 나누기', color: AppColors.ink, onTap: () => showVerseCard(context, v)),
+                  if (found != null && found.ranking.length > 1) TextAction('다른 말씀', color: AppColors.ink, onTap: _another),
+                ]),
+                const Hairline(),
+                const SizedBox(height: AppSpace.xl),
                 if (found != null && !found.matched) ...[
                   const FlowText('이번에는 감사를 읽지 못해서, 누구나 읽기 좋은 말씀을 가져왔어요.', style: AppText.caption),
                   const SizedBox(height: AppSpace.lg),
                 ],
                 if (found != null && found.level != Level.normal) ...[const SupportNote(), const SizedBox(height: AppSpace.xl)],
-                FlowText(links.isEmpty ? '이날의 감사' : links.length == 3 ? '세 가지 감사에 닿은 말씀' : '${links.map((i) => i + 1).join(', ')}번 감사에 닿은 말씀', style: AppText.headline),
+                FlowText(links.isEmpty ? (DateUtils.isSameDay(e.day, DateTime.now()) ? '오늘의 감사' : '이날의 감사') : links.length == 3 ? '세 가지 감사에 닿은 말씀' : '${links.map((i) => i + 1).join(', ')}번 감사에 닿은 말씀', style: AppText.headline),
                 const SizedBox(height: AppSpace.sm),
                 for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
                 const SizedBox(height: AppSpace.xxl),

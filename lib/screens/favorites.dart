@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../engine/engine.dart';
-import '../theme/season.dart';
 import '../theme/tokens.dart';
 import '../ui/line_break.dart';
 import '../ui/motion.dart';
@@ -53,7 +52,7 @@ class Favorites extends StatelessWidget {
         const SizedBox(height: AppSpace.xl),
         MainButton('카드로 나누기', onTap: () {
           Navigator.pop(c);
-          showVerseCard(context, v, Season.of(DateTime.now()));
+          showVerseCard(context, v);
         }),
         Center(child: TextAction('간직한 말씀에서 빼기', color: AppColors.inkSoft, onTap: () {
           Navigator.pop(c);

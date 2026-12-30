@@ -2,17 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
-/// 교회력 절기. 앱의 단 하나뿐인 강조색이 절기를 따라 바뀐다.
+/// 교회력 절기. 달력에 남는 색이 절기를 따라 바뀐다.
 enum Season {
-  advent('대림절', Color(0xFF4A3557), Color(0xFFF6F2F7)),
-  christmas('성탄절', Color(0xFFE2C46F), AppColors.ink),
-  lent('사순절', Color(0xFF4A3557), Color(0xFFF6F2F7)),
-  easter('부활절', Color(0xFFE2C46F), AppColors.ink),
-  pentecost('성령강림절', Color(0xFF8E3128), Color(0xFFFBF3F0)),
-  ordinary('연중', Color(0xFF2F4B3C), Color(0xFFF1F5EF));
+  advent('대림절', Color(0xFF573445), Color(0xFFFFF1E6)),
+  christmas('성탄절', Color(0xFFE5AE5E), AppColors.ink),
+  lent('사순절', Color(0xFF573445), Color(0xFFFFF1E6)),
+  easter('부활절', Color(0xFFE5AE5E), AppColors.ink),
+  pentecost('성령강림절', Color(0xFF8A3524), Color(0xFFFFF3E8)),
+  ordinary('연중', Color(0xFF4C4F2C), Color(0xFFFFF6E3));
 
   const Season(this.label, this.field, this.onField);
   final String label;
+
+  /// 달력에서 기록한 날의 색과 그 위의 글자
   final Color field, onField;
 
   static Season of(DateTime d) {

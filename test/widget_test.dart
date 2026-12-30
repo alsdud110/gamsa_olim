@@ -52,14 +52,14 @@ void main() {
     }
   }
 
-  Future<AppState> open(WidgetTester t, {required bool onboarded, double scale = 1, Entry? entry}) async {
+  Future<AppState> open(WidgetTester t, {double scale = 1, Entry? entry}) async {
     t.view
       ..physicalSize = const Size(360, 740)
       ..devicePixelRatio = 1;
     t.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearAllTestValues);
-    SharedPreferences.setMockInitialValues({'onboarded': onboarded});
+    SharedPreferences.setMockInitialValues({});
     final app = (await t.runAsync(() async {
       final a = await AppState.load();
       if (entry != null) await a.put(entry);
@@ -71,31 +71,42 @@ void main() {
   }
 
   for (final scale in [1.0, 1.3, 2.0]) {
-    testWidgets('온보딩 x$scale', (t) async {
-      await open(t, onboarded: false, scale: scale);
-      for (var i = 0; i < 2; i++) {
-        checkBreaks(t);
-        await t.ensureVisible(find.text('다음'));
-        await t.tap(find.text('다음'));
-        await t.pump(const Duration(seconds: 2));
-      }
-      await t.ensureVisible(find.text('알림 없이 시작하기'.keepAll));
-      await t.tap(find.text('알림 없이 시작하기'.keepAll));
-      await t.pumpAndSettle();
-      expect(find.text('말씀 찾기'), findsOneWidget);
+    testWidgets('처음 켜면 바로 감사 쓰는 화면 x$scale', (t) async {
+      await open(t, scale: scale);
+      expect(find.text('오늘 감사한 일'.keepAll), findsOneWidget);
+      expect(find.byType(TextField), scale < 2 ? findsNWidgets(3) : findsWidgets);
+      checkBreaks(t);
     });
 
     testWidgets('탭과 기록 화면 x$scale', (t) async {
       final e = Entry(date: dayKey(DateTime.now()), items: ['아이가 처음으로 혼자 신발을 신었다', '점심에 동료가 커피를 사 줬다', '퇴근길에 노을이 예뻤다'], verse: '시128:3', prayer: '고맙습니다');
-      final app = await open(t, onboarded: true, scale: scale, entry: e);
+      final app = await open(t, scale: scale, entry: e);
       await t.runAsync(() => app.toggleFavorite('시128:3'));
-      for (final tab in ['달력', '말씀', '설정', '오늘']) {
-        await t.tap(find.text(tab));
+      Future<void> look() async {
         await t.pump(const Duration(seconds: 1));
         checkBreaks(t);
         await t.drag(find.byType(ListView).hitTestable().first, const Offset(0, -900));
         await t.pump(const Duration(seconds: 1));
       }
+
+      await t.tap(find.byTooltip('설정'));
+      await t.pumpAndSettle();
+      await look();
+      expect(find.text('오픈소스 라이선스'.keepAll), findsOneWidget);
+      await t.tap(find.text('닫기'.keepAll));
+      await t.pumpAndSettle();
+      await t.tap(find.text('기록'));
+      await t.pump(const Duration(seconds: 1));
+      await t.ensureVisible(find.text('간직한 말씀'.keepAll));
+      await t.pumpAndSettle();
+      await t.tap(find.text('간직한 말씀'.keepAll));
+      await t.pumpAndSettle();
+      await look();
+      await t.tap(find.text('닫기'.keepAll));
+      await t.pumpAndSettle();
+      await look();
+      await t.tap(find.text('오늘'));
+      await look();
       final v = app.verse(e.verse)!;
       t.state<NavigatorState>(find.byType(Navigator)).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date, found: Found(level: Level.hard, ranking: [v, app.engine.verses.first], links: const {}, matched: false))));
       await t.pump();
@@ -109,8 +120,8 @@ void main() {
   }
 
   testWidgets('비어 있으면 알려주고 저장하지 않는다', (t) async {
-    final app = await open(t, onboarded: true);
-    await t.tap(find.text('말씀 찾기'));
+    final app = await open(t);
+    await t.tap(find.text('감사 올리기'));
     await t.pump(const Duration(milliseconds: 500));
     expect(find.text('첫 번째 감사가 비어 있어요'), findsOneWidget);
     expect(app.today, isNull);
@@ -119,7 +130,7 @@ void main() {
 
   testWidgets('지우기는 한 번 더 묻고, 지우면 기록이 사라진다', (t) async {
     final e = Entry(date: dayKey(DateTime.now()), items: ['가', '나', '다'], verse: '시128:3');
-    final app = await open(t, onboarded: true, entry: e);
+    final app = await open(t, entry: e);
     t.state<NavigatorState>(find.byType(Navigator)).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date)));
     await t.pumpAndSettle();
     for (final answer in ['그대로 두기'.keepAll, '지우기']) {
@@ -131,7 +142,19 @@ void main() {
       await t.pumpAndSettle();
       expect(app.today, answer == '지우기' ? isNull : isNotNull);
     }
-    expect(find.text('말씀 찾기'), findsOneWidget);
+    expect(find.text('감사 올리기'), findsOneWidget);
+  });
+
+  testWidgets('오늘 기록은 오늘의 감사, 지난 기록은 이날의 감사', (t) async {
+    final now = DateTime.now();
+    final app = await open(t);
+    for (final (day, title) in [(now, '오늘의 감사'), (DateTime(now.year, now.month, now.day - 3), '이날의 감사')]) {
+      final e = Entry(date: dayKey(day), items: ['가', '나', '다'], verse: '시128:3');
+      await t.runAsync(() => app.put(e));
+      t.state<NavigatorState>(find.byType(Navigator)).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date)));
+      await t.pumpAndSettle();
+      expect(find.text(title.keepAll).hitTestable(), findsOneWidget);
+    }
   });
 
   testWidgets('저장한 기록은 다시 열어도 있고, 깨진 파일은 따로 남긴다', (t) async {
@@ -149,7 +172,7 @@ void main() {
   });
 
   testWidgets('모든 구절 이름을 온전히 읽는다', (t) async {
-    final a = await open(t, onboarded: true);
+    final a = await open(t);
     for (final v in a.engine.verses) {
       expect(fullRef(v.ref).split(' ').first.length, greaterThan(1), reason: v.ref);
     }

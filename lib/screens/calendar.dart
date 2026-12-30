@@ -6,6 +6,7 @@ import '../theme/tokens.dart';
 import '../ui/line_break.dart';
 import '../ui/parts.dart';
 import 'entry_page.dart';
+import 'favorites.dart';
 
 class CalendarTab extends StatefulWidget {
   const CalendarTab({super.key});
@@ -59,6 +60,11 @@ class _CalendarTabState extends State<CalendarTab> {
               );
             }()),
         ]),
+      if (app.favorites.isNotEmpty) ...[
+        const SizedBox(height: AppSpace.lg),
+        const Hairline(),
+        LinkRow('간직한 말씀', value: '${app.favorites.length}', onTap: () => SubPage.open(context, const Favorites())),
+      ],
       const SizedBox(height: AppSpace.xl),
       FlowText(list.isEmpty ? '이달에는 아직 기록이 없어요' : '${list.length}일의 감사', style: AppText.headline),
       const SizedBox(height: AppSpace.sm),

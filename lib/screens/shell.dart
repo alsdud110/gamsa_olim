@@ -6,8 +6,6 @@ import '../ui/line_break.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import 'calendar.dart';
-import 'favorites.dart';
-import 'settings.dart';
 import 'today.dart';
 
 class Shell extends StatefulWidget {
@@ -18,7 +16,7 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> with WidgetsBindingObserver {
   int _tab = 0;
-  static const _tabs = ['오늘', '달력', '말씀', '설정'];
+  static const _tabs = ['오늘', '기록'];
 
   @override
   void initState() {
@@ -41,7 +39,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(bottom: false, child: IndexedStack(index: _tab, children: [Today(day: DateUtils.dateOnly(DateTime.now())), const CalendarTab(), const Favorites(), const Settings()])),
+    body: IndexedStack(index: _tab, children: [Today(day: DateUtils.dateOnly(DateTime.now())), const SafeArea(bottom: false, child: CalendarTab())]),
     bottomNavigationBar: ColoredBox(
       color: AppColors.paper,
       child: SafeArea(
@@ -49,7 +47,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Hairline(),
           Row(children: [
-            for (var i = 0; i < 4; i++)
+            for (var i = 0; i < _tabs.length; i++)
               Expanded(
                 child: Semantics(
                   button: true,

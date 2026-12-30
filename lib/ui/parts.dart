@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/season.dart';
 import '../theme/tokens.dart';
 import 'line_break.dart';
 
@@ -25,6 +24,25 @@ class Hairline extends StatelessWidget {
   const Hairline({super.key});
   @override
   Widget build(BuildContext context) => const ColoredBox(color: AppColors.line, child: SizedBox(height: 1, width: double.infinity));
+}
+
+/// 탭 위로 여는 화면. 위에 닫기만 있다
+class SubPage extends StatelessWidget {
+  const SubPage({super.key, required this.child});
+  final Widget child;
+
+  static Future<void> open(BuildContext context, Widget child) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SubPage(child: child)));
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      bottom: false,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, 0), child: TextAction('닫기', onTap: () => Navigator.of(context).pop())),
+        Expanded(child: child),
+      ]),
+    ),
+  );
 }
 
 /// 꽉 찬 주 버튼
@@ -96,6 +114,30 @@ class NumberColumn extends StatelessWidget {
   );
 }
 
+/// 누르는 줄 하나. 오른쪽에 값이 온다
+class LinkRow extends StatelessWidget {
+  const LinkRow(this.label, {super.key, this.value, required this.onTap});
+  final String label;
+  final String? value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Column(children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSize.button),
+          child: Row(children: [Expanded(child: Text(label.keepAll, style: AppText.body)), if (value != null) Text(value!, style: AppText.label)]),
+        ),
+        const Hairline(),
+      ]),
+    ),
+  );
+}
+
 /// 큰 숫자 하나와 감사 한 줄
 class ThanksLine extends StatelessWidget {
   const ThanksLine(this.n, this.text, {super.key, this.color});
@@ -111,13 +153,4 @@ class ThanksLine extends StatelessWidget {
       Expanded(child: Padding(padding: const EdgeInsets.only(top: AppSpace.xs), child: FlowText(text, style: AppText.body))),
     ]),
   );
-}
-
-/// 구절 이름 + 본문이 앉은 절기 색 면
-class VerseField extends StatelessWidget {
-  const VerseField({super.key, required this.season, required this.child});
-  final Season season;
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => ColoredBox(color: season.field, child: DefaultTextStyle.merge(style: TextStyle(color: season.onField), child: child));
 }

@@ -59,12 +59,12 @@ class Settings extends StatelessWidget {
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.xl, AppSpace.xl, AppSpace.xxxl), children: [
       const FlowText('설정', style: AppText.title),
       const _Head('알림'),
-      _Row(at == null ? '매일 알림 켜기' : '매일 ${koTime(at)}', at == null ? null : '바꾸기', () async {
+      LinkRow(at == null ? '매일 알림 켜기' : '매일 ${koTime(at)}', value: at == null ? null : '바꾸기', onTap: () async {
         final m = await pickTime(context, at ?? 21 * 60 + 30);
         if (m != null && context.mounted) await _remind(context, m);
       }),
       if (at != null)
-        _Row('알림 끄기', null, () async {
+        LinkRow('알림 끄기', onTap: () async {
           await Reminder.cancel();
           await app.setReminder(null);
           if (context.mounted) showAppSnack(context, '알림을 껐어요');
@@ -74,8 +74,8 @@ class Settings extends StatelessWidget {
         padding: EdgeInsets.only(bottom: AppSpace.md),
         child: FlowText('기록은 이 휴대폰에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 내보내 두세요.', style: AppText.caption),
       ),
-      Builder(builder: (c) => _Row('파일로 내보내기', app.entryCount == 0 ? null : '${app.entryCount}일', () => _export(c))),
-      _Row('파일에서 가져오기', null, () => _import(context)),
+      Builder(builder: (c) => LinkRow('파일로 내보내기', value: app.entryCount == 0 ? null : '${app.entryCount}일', onTap: () => _export(c))),
+      LinkRow('파일에서 가져오기', onTap: () => _import(context)),
       const _Head('마음이 힘들 때'),
       const CallLine('자살예방상담전화', '109'),
       const Hairline(),
@@ -85,7 +85,7 @@ class Settings extends StatelessWidget {
       const FlowText('성경 본문은 『성경전서 개역한글판』(대한성서공회)이에요. 말씀을 고르는 일은 휴대폰 안의 EmbeddingGemma\u00A02(Google, Apache 2.0)가 해요. 해설과 묵상 질문은 성경 본문이 아니에요.', style: AppText.caption),
       const SizedBox(height: AppSpace.md),
       const Hairline(),
-      _Row('오픈소스 라이선스', null, () => showLicensePage(context: context, applicationName: '감사올림')),
+      LinkRow('오픈소스 라이선스', onTap: () => showLicensePage(context: context, applicationName: '감사올림')),
     ]);
   }
 }
@@ -95,26 +95,4 @@ class _Head extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(top: AppSpace.xxl, bottom: AppSpace.sm), child: FlowText(text, style: AppText.headline));
-}
-
-class _Row extends StatelessWidget {
-  const _Row(this.label, this.value, this.onTap);
-  final String label;
-  final String? value;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Column(children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSize.button),
-          child: Row(children: [Expanded(child: Text(label, style: AppText.body)), if (value != null) Text(value!, style: AppText.label)]),
-        ),
-        const Hairline(),
-      ]),
-    ),
-  );
 }

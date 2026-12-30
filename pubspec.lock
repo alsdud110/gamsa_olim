@@ -462,7 +462,7 @@ packages:
     source: hosted
     version: "0.1.7"
   large_file_handler:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: large_file_handler
       sha256: "44bdb88d9d6803177ce0feb0ad3bab22ed1d328895284a59095b859b2672a305"

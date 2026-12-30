@@ -23,3 +23,5 @@ node_modules/
 tool/.out/
 # 모델 (약 165MB, tool/get_model.sh 로 받는다)
 assets/model/*.litertlm
+# 사진 원본 (약 30MB, 앱에는 assets/photo 의 줄인 것이 들어간다)
+art/
