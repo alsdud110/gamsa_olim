@@ -14,7 +14,7 @@ const {verses: V} = readJson('assets/verses.json'), T = Object.keys(readJson('da
 const evalFiles = fs.readdirSync(path.join(ROOT, 'data/eval')).filter(f => f.endsWith('.jsonl'));
 const seen = new Set(evalFiles.flatMap(f => readLines(`data/eval/${f}`)).flatMap(c => c.items.map(i => i.text)));
 const fresh = f => readLines(`data/train/${f}.jsonl`).filter(x => !seen.has(x.text));
-const h = [...fresh('hardship'), ...fresh('hardship2'), ...fresh('a').map(x => ({text: x.text, guards: []}))], t = [...fresh('a'), ...fresh('b')];
+const h = [...fresh('hardship'), ...fresh('hardship2'), ...fresh('hardship3'), ...fresh('a').map(x => ({text: x.text, guards: []}))], t = [...fresh('a'), ...fresh('b')];
 // 힘든 상황은 분류용 지시문, 위기 신호는 검색용 지시문이 교차검증에서 나았다
 const C = G.indexOf('crisis'), Hx = await E.classify(h.map(x => x.text)), Qx = await E.query(h.map(x => x.text)), Tx = await E.query(t.map(x => x.text)), y = x => [...G.map(g => +x.guards.includes(g)), +(x.guards.length > 0)];
 const HP = {l2: 1e-3, epochs: 80}, CP = {l2: 3e-5, epochs: 80}, cv = []; for (const f of [0, 1, 2]) { const a = h.map((_, i) => i).filter(i => i % 3 !== f), m = train(a.map(i => Hx[i]), a.map(i => y(h[i])), HP), c = train(a.map(i => Qx[i]), a.map(i => [y(h[i])[C]]), CP);

@@ -28,10 +28,20 @@ class GamsaOlim extends StatelessWidget {
       title: '감사올림',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      scrollBehavior: const _NoOverscroll(),
       locale: const Locale('ko'),
       supportedLocales: const [Locale('ko')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: const Shell(),
     ),
   );
+}
+
+/// 끝까지 스크롤해도 늘어나거나 튕기지 않는다
+class _NoOverscroll extends MaterialScrollBehavior {
+  const _NoOverscroll();
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => child;
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) => const ClampingScrollPhysics();
 }

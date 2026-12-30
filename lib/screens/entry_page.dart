@@ -5,7 +5,6 @@ import '../app_state.dart';
 import '../data/journal.dart';
 import '../engine/engine.dart';
 import '../theme/photo.dart';
-import '../theme/season.dart';
 import '../theme/tokens.dart';
 import '../ui/line_break.dart';
 import '../ui/motion.dart';
@@ -102,7 +101,7 @@ class _EntryPageState extends State<EntryPage> {
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         TextAction('닫기', color: on, onTap: () => Navigator.of(context).pop()),
                         const SizedBox(width: AppSpace.lg),
-                        Flexible(child: FlowText('${koDate(e.day)}  ${Season.of(e.day).label}', textAlign: TextAlign.end, style: AppText.label.copyWith(color: on))),
+                        Flexible(child: FlowText(koDate(e.day), textAlign: TextAlign.end, style: AppText.label.copyWith(color: on))),
                       ]),
                       Padding(
                         padding: EdgeInsets.only(top: AppSpace.xxl, bottom: MediaQuery.textScalerOf(context).scale(AppSize.verseGap)),
@@ -120,7 +119,7 @@ class _EntryPageState extends State<EntryPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, AppSpace.xxxl),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Wrap(spacing: AppSpace.xl, children: [
+                Wrap(alignment: WrapAlignment.center, spacing: AppSpace.xl, children: [
                   TextAction(
                     app.isFavorite(v.ref) ? '간직함' : '간직하기',
                     color: AppColors.ink,
@@ -136,7 +135,8 @@ class _EntryPageState extends State<EntryPage> {
                   const FlowText('이번에는 감사를 읽지 못해서, 누구나 읽기 좋은 말씀을 가져왔어요.', style: AppText.caption),
                   const SizedBox(height: AppSpace.lg),
                 ],
-                if (found != null && found.level != Level.normal) ...[const SupportNote(), const SizedBox(height: AppSpace.xl)],
+                // 의심 단계는 평범한 날도 자주 걸려서 상담 안내는 뚜렷·위기에만 보인다
+                if (found != null && (found.level == Level.hard || found.level == Level.crisis)) ...[const SupportNote(), const SizedBox(height: AppSpace.xl)],
                 FlowText(links.isEmpty ? (DateUtils.isSameDay(e.day, DateTime.now()) ? '오늘의 감사' : '이날의 감사') : links.length == 3 ? '세 가지 감사에 닿은 말씀' : '${links.map((i) => i + 1).join(', ')}번 감사에 닿은 말씀', style: AppText.headline),
                 const SizedBox(height: AppSpace.sm),
                 for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
@@ -157,7 +157,7 @@ class _EntryPageState extends State<EntryPage> {
                     maxLines: 12,
                     maxLength: 2000,
                     style: AppText.body,
-                    decoration: InputDecoration(hintText: '하나님, 오늘은', hintStyle: AppText.body.copyWith(color: AppColors.inkFaint), border: InputBorder.none, counterText: '', contentPadding: const EdgeInsets.all(AppSpace.lg)),
+                    decoration: InputDecoration(hint: TypewriterText('하나님, 오늘은', loop: true, perChar: const Duration(milliseconds: 140), style: AppText.body.copyWith(color: AppColors.inkFaint)), border: InputBorder.none, counterText: '', contentPadding: const EdgeInsets.all(AppSpace.lg)),
                   ),
                 ),
                 const SizedBox(height: AppSpace.lg),

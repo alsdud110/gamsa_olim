@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../data/journal.dart';
 import '../theme/photo.dart';
-import '../theme/season.dart';
 import '../theme/tokens.dart';
 import '../ui/line_break.dart';
 import '../ui/motion.dart';
@@ -115,7 +114,7 @@ class _TodayState extends State<Today> {
             padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xl, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Expanded(child: FlowText('${koDate(widget.day)}  ${Season.of(widget.day).label}', style: AppText.label.copyWith(color: on))),
+                Expanded(child: FlowText(koDate(widget.day), style: AppText.label.copyWith(color: on))),
                 IconButton(
                   tooltip: '설정',
                   style: IconButton.styleFrom(backgroundColor: AppColors.paper),
@@ -198,9 +197,11 @@ class _TodayState extends State<Today> {
   List<Widget> _done(Entry e) => [
     LinkRow(e.prayer.isEmpty ? '묵상하고 기도 적기' : '말씀과 기도 다시 보기', onTap: () => _open(e)),
     for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
-    TextAction('감사 고쳐 쓰기', color: AppColors.inkSoft, onTap: () {
-      _fill(e.items);
-      setState(() => _editing = true);
-    }),
+    Center(
+      child: TextAction('감사 고쳐 쓰기', color: AppColors.inkSoft, onTap: () {
+        _fill(e.items);
+        setState(() => _editing = true);
+      }),
+    ),
   ];
 }

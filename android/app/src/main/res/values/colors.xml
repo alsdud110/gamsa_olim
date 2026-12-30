@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#2F4B3C</color>
+    <!-- AppColors.paper. 스플래시와 첫 화면 사이에 흰 화면이 번쩍이지 않게 -->
+    <color name="paper">#FBF3E6</color>
 </resources>

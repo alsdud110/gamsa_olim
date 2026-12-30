@@ -101,12 +101,15 @@ class _LineStaggerState extends State<LineStagger> with SingleTickerProviderStat
 
 /// 3. 타자기.
 class TypewriterText extends StatefulWidget {
-  const TypewriterText(this.text, {super.key, required this.style, this.delay = Duration.zero, this.perChar = const Duration(milliseconds: 55), this.textAlign});
+  const TypewriterText(this.text, {super.key, required this.style, this.delay = Duration.zero, this.perChar = const Duration(milliseconds: 55), this.textAlign, this.loop = false});
   final String text;
   final TextStyle style;
   final Duration delay;
   final Duration perChar;
   final TextAlign? textAlign;
+
+  /// 다 쓰면 잠시 두었다 지우고 다시 쓴다
+  final bool loop;
 
   @override
   State<TypewriterText> createState() => _TypewriterTextState();
@@ -117,6 +120,24 @@ class _TypewriterTextState extends State<TypewriterText> with SingleTickerProvid
   Duration get playDuration => widget.perChar * widget.text.characters.length;
   @override
   Duration get playDelay => widget.delay;
+  Timer? _again;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.loop) {
+      c.addStatusListener((s) {
+        if (s == AnimationStatus.completed) _again = Timer(const Duration(milliseconds: 1600), () => c.reverse());
+        if (s == AnimationStatus.dismissed) _again = Timer(const Duration(milliseconds: 600), () => c.forward());
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _again?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
