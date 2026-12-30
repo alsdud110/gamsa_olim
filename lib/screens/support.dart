@@ -11,7 +11,7 @@ class SupportNote extends StatelessWidget {
   const SupportNote({super.key});
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(4)),
+    decoration: BoxDecoration(border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(AppSize.radius)),
     child: const Padding(
       padding: EdgeInsets.fromLTRB(AppSpace.lg, AppSpace.lg, AppSpace.lg, AppSpace.xs),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -26,7 +26,7 @@ class CallLine extends StatelessWidget {
   const CallLine(this.name, this.number, {super.key});
   final String name, number;
   @override
-  Widget build(BuildContext context) => TextAction('$name  $number', icon: const Icon(Icons.call_outlined, size: 20, color: AppColors.ink), onTap: () async {
+  Widget build(BuildContext context) => TextAction('$name  $number', icon: const Icon(Icons.call_outlined, size: AppSize.icon, color: AppColors.ink), onTap: () async {
     var ok = false;
     try {
       ok = await launchUrl(Uri(scheme: 'tel', path: number));

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gamsa_olim/app_state.dart';
@@ -7,6 +8,7 @@ import 'package:gamsa_olim/data/journal.dart';
 import 'package:gamsa_olim/engine/engine.dart';
 import 'package:gamsa_olim/main.dart';
 import 'package:gamsa_olim/screens/entry_page.dart';
+import 'package:gamsa_olim/ui/line_break.dart';
 import 'package:gamsa_olim/ui/parts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,6 +33,25 @@ void main() {
   });
   tearDown(() => dir.deleteSync(recursive: true));
 
+  /// 화면의 글이 낱말 중간에서 끊기거나 말줄임으로 잘리지 않는지
+  void checkBreaks(WidgetTester t) {
+    for (final p in t.renderObjectList<RenderParagraph>(find.byType(RichText, skipOffstage: true))) {
+      final s = p.text.toPlainText();
+      if (!RegExp('[가-힣]').hasMatch(s) || !p.softWrap) continue;
+      if (p.maxLines == null) expect(p.didExceedMaxLines, isFalse, reason: s);
+      double? y;
+      for (var i = 0; i < s.length; i++) {
+        final b = p.getBoxesForSelection(TextSelection(baseOffset: i, extentOffset: i + 1));
+        if (s[i] == '\u2060' || b.isEmpty) continue;
+        if (y != null && b.first.top > y + 8) {
+          final before = s.substring(0, i).replaceAll('\u2060', '');
+          expect(before.endsWith(' ') || before.endsWith('\n'), isTrue, reason: '낱말 중간 줄바꿈: ${before.split('\n').last}|${s[i]}');
+        }
+        y = b.first.top;
+      }
+    }
+  }
+
   Future<AppState> open(WidgetTester t, {required bool onboarded, double scale = 1, Entry? entry}) async {
     t.view
       ..physicalSize = const Size(360, 740)
@@ -53,12 +74,13 @@ void main() {
     testWidgets('온보딩 x$scale', (t) async {
       await open(t, onboarded: false, scale: scale);
       for (var i = 0; i < 2; i++) {
+        checkBreaks(t);
         await t.ensureVisible(find.text('다음'));
         await t.tap(find.text('다음'));
         await t.pump(const Duration(seconds: 2));
       }
-      await t.ensureVisible(find.text('알림 없이 시작하기'));
-      await t.tap(find.text('알림 없이 시작하기'));
+      await t.ensureVisible(find.text('알림 없이 시작하기'.keepAll));
+      await t.tap(find.text('알림 없이 시작하기'.keepAll));
       await t.pumpAndSettle();
       expect(find.text('말씀 찾기'), findsOneWidget);
     });
@@ -70,6 +92,7 @@ void main() {
       for (final tab in ['달력', '말씀', '설정', '오늘']) {
         await t.tap(find.text(tab));
         await t.pump(const Duration(seconds: 1));
+        checkBreaks(t);
         await t.drag(find.byType(ListView).hitTestable().first, const Offset(0, -900));
         await t.pump(const Duration(seconds: 1));
       }
@@ -77,10 +100,11 @@ void main() {
       t.state<NavigatorState>(find.byType(Navigator)).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date, found: Found(level: Level.hard, ranking: [v, app.engine.verses.first], links: const {}, matched: false))));
       await t.pump();
       await t.pump(const Duration(seconds: 2));
-      expect(find.text('시편 128:3'), findsWidgets);
+      checkBreaks(t);
+      expect(find.text('시편 128:3'.keepAll), findsWidgets);
       await t.drag(find.byType(ListView).hitTestable().first, const Offset(0, -700));
       await t.pump(const Duration(seconds: 1));
-      expect(find.textContaining('109'), findsWidgets);
+      expect(find.textContaining('109'.keepAll), findsWidgets);
     });
   }
 
@@ -98,10 +122,10 @@ void main() {
     final app = await open(t, onboarded: true, entry: e);
     t.state<NavigatorState>(find.byType(Navigator)).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date)));
     await t.pumpAndSettle();
-    for (final answer in ['그대로 두기', '지우기']) {
-      await t.scrollUntilVisible(find.text('이날의 기록 지우기'), 300, scrollable: find.byType(Scrollable).hitTestable().first);
+    for (final answer in ['그대로 두기'.keepAll, '지우기']) {
+      await t.scrollUntilVisible(find.text('이날의 기록 지우기'.keepAll), 300, scrollable: find.byType(Scrollable).hitTestable().first);
       await t.pumpAndSettle();
-      await t.tap(find.text('이날의 기록 지우기'));
+      await t.tap(find.text('이날의 기록 지우기'.keepAll));
       await t.pumpAndSettle();
       await t.tap(find.text(answer));
       await t.pumpAndSettle();

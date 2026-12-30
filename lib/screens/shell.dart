@@ -61,7 +61,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                       setState(() => _tab = i);
                     },
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 60),
+                      constraints: const BoxConstraints(minHeight: AppSize.button),
                       child: Center(
                         child: FitLine(_tabs[i], alignment: Alignment.center, style: AppText.body.copyWith(fontWeight: _tab == i ? FontWeight.w600 : FontWeight.w400, color: _tab == i ? AppColors.ink : AppColors.inkFaint)),
                       ),

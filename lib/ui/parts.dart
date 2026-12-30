@@ -6,7 +6,8 @@ import 'line_break.dart';
 
 const _weekdays = ['월', '화', '수', '목', '금', '토', '일'];
 String koDate(DateTime d) => '${d.month}월 ${d.day}일 ${_weekdays[d.weekday - 1]}요일';
-String koTime(int m) => '${m < 720 ? '오전' : '오후'} ${(m ~/ 60 + 11) % 12 + 1}시${m % 60 == 0 ? '' : ' ${m % 60}분'}';
+String koHalf(int m) => m < 720 ? '오전' : '오후';
+String koTime(int m) => '${koHalf(m)} ${(m ~/ 60 + 11) % 12 + 1}시${m % 60 == 0 ? '' : ' ${m % 60}분'}';
 
 const _books = {
   '창': '창세기', '출': '출애굽기', '신': '신명기', '수': '여호수아', '왕상': '열왕기상', '시': '시편', '잠': '잠언', '전': '전도서', '아': '아가', '사': '이사야', '애': '예레미야애가',
@@ -40,15 +41,15 @@ class MainButton extends StatelessWidget {
     enabled: onTap != null,
     child: Material(
       color: color ?? AppColors.ink,
-      borderRadius: BorderRadius.circular(4),
+      borderRadius: BorderRadius.circular(AppSize.radius),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(AppSize.radius),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
+          constraints: const BoxConstraints(minHeight: AppSize.button),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
-            child: Center(child: child ?? FitLine(label, style: AppText.body.copyWith(fontWeight: FontWeight.w600, color: onColor ?? Colors.white))),
+            child: Center(child: child ?? FitLine(label, style: AppText.body.copyWith(fontWeight: FontWeight.w600, color: onColor ?? AppColors.onInk))),
           ),
         ),
       ),
@@ -71,13 +72,27 @@ class TextAction extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        constraints: const BoxConstraints(minHeight: AppSize.tap, minWidth: AppSize.tap),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[icon!, const SizedBox(width: AppSpace.sm)],
-          Flexible(child: Text(label, style: AppText.label.copyWith(color: color))),
+          Flexible(child: Text(label.keepAll, style: AppText.label.copyWith(color: color))),
         ]),
       ),
     ),
+  );
+}
+
+/// 글 앞에 서는 번호 칸. 글자를 키우면 칸도 넓어져 글과 붙지 않는다
+class NumberColumn extends StatelessWidget {
+  const NumberColumn(this.text, {super.key, this.style = AppText.numeral, this.width = AppSize.number});
+  final String text;
+  final TextStyle style;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: MediaQuery.textScalerOf(context).scale(width).clamp(width, width * 1.6),
+    child: Padding(padding: const EdgeInsets.only(right: AppSpace.sm), child: FitLine(text, style: style)),
   );
 }
 
@@ -92,7 +107,7 @@ class ThanksLine extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppSpace.lg),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SizedBox(width: 40, child: Text('$n', style: AppText.numeral.copyWith(color: color))),
+      NumberColumn('$n', style: AppText.numeral.copyWith(color: color)),
       Expanded(child: Padding(padding: const EdgeInsets.only(top: AppSpace.xs), child: FlowText(text, style: AppText.body))),
     ]),
   );

@@ -34,7 +34,7 @@ Future<void> showVerseCard(BuildContext context, Verse v, Season season) {
                         builder: (_, b) => FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.topLeft,
-                          child: SizedBox(width: b.maxWidth, child: FlowText(v.text, style: AppText.verse.copyWith(fontSize: v.text.length < 50 ? 26 : 20, color: season.onField))),
+                          child: SizedBox(width: b.maxWidth, child: FlowText(v.text, style: (v.text.length < 50 ? AppText.verse : AppText.verseMedium).copyWith(color: season.onField))),
                         ),
                       ),
                     ),

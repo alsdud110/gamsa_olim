@@ -96,7 +96,7 @@ class _TodayState extends State<Today> {
   }
 
   List<Widget> _form(Entry? entry) => [
-    const LineStagger(children: [Text('오늘 감사한 일', style: AppText.title), Text('세 가지', style: AppText.title)]),
+    const LineStagger(children: [FlowText('오늘 감사한 일', style: AppText.title), FlowText('세 가지', style: AppText.title)]),
     const SizedBox(height: AppSpace.xl),
     const Hairline(),
     for (var i = 0; i < 3; i++) ...[
@@ -106,7 +106,7 @@ class _TodayState extends State<Today> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpace.lg),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 40, child: ExcludeSemantics(child: Text('${i + 1}', style: AppText.numeral))),
+            ExcludeSemantics(child: NumberColumn('${i + 1}')),
             Expanded(
               child: TextField(
                 controller: _c[i],
@@ -133,9 +133,9 @@ class _TodayState extends State<Today> {
       onTap: _busy ? null : _find,
       child: _busy
           ? Row(mainAxisSize: MainAxisSize.min, children: [
-              const LinearSpinner(size: 20, color: Colors.white),
+              const LinearSpinner(size: AppSize.icon, color: AppColors.onInk),
               const SizedBox(width: AppSpace.md),
-              Flexible(child: Text('세 가지를 함께 읽고 있어요', style: AppText.body.copyWith(color: Colors.white))),
+              Flexible(child: Text('세 가지를 함께 읽고 있어요', style: AppText.body.copyWith(color: AppColors.onInk))),
             ])
           : null,
     ),
@@ -145,7 +145,7 @@ class _TodayState extends State<Today> {
   List<Widget> _done(AppState app, Entry e) {
     final v = app.verse(e.verse), season = Season.of(e.day);
     return [
-      const Text('오늘 받은 말씀', style: AppText.title),
+      const FlowText('오늘 받은 말씀', style: AppText.title),
       const SizedBox(height: AppSpace.xl),
       if (v != null)
         Semantics(
@@ -157,7 +157,7 @@ class _TodayState extends State<Today> {
               child: Padding(
                 padding: const EdgeInsets.all(AppSpace.xl),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  FlowText(v.text, style: AppText.verse.copyWith(fontSize: 20, color: season.onField), maxLines: 6),
+                  FlowText(v.text, style: AppText.verseMedium.copyWith(color: season.onField)),
                   const SizedBox(height: AppSpace.lg),
                   Text(fullRef(v.ref), style: AppText.label.copyWith(color: season.onField)),
                   const SizedBox(height: AppSpace.xl),

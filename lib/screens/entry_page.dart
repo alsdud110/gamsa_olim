@@ -60,7 +60,7 @@ class _EntryPageState extends State<EntryPage> {
       (c) => Padding(
         padding: const EdgeInsets.all(AppSpace.xl),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('이날의 기록을 지울까요?', style: AppText.headline),
+          const FlowText('이날의 기록을 지울까요?', style: AppText.headline),
           const SizedBox(height: AppSpace.sm),
           const FlowText('감사와 기도가 함께 지워지고 되돌릴 수 없어요.', style: AppText.body),
           const SizedBox(height: AppSpace.xl),
@@ -99,21 +99,22 @@ class _EntryPageState extends State<EntryPage> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         TextAction('닫기', color: on, onTap: () => Navigator.of(context).pop()),
-                        Flexible(child: Text('${koDate(e.day)}  ${season.label}', style: AppText.label.copyWith(color: on))),
+                        const SizedBox(width: AppSpace.lg),
+                        Flexible(child: FlowText('${koDate(e.day)}  ${season.label}', textAlign: TextAlign.end, style: AppText.label.copyWith(color: on))),
                       ]),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: AppSpace.xxl),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           if (found != null) BlurInText(v.text.keepAll, key: ValueKey(v.ref), style: _verseStyle(v.text, on)) else FlowText(v.text, style: _verseStyle(v.text, on)),
                           const SizedBox(height: AppSpace.xl),
-                          Text(fullRef(v.ref), style: AppText.headline.copyWith(color: on)),
+                          FlowText(fullRef(v.ref), style: AppText.headline.copyWith(color: on)),
                         ]),
                       ),
                       Wrap(spacing: AppSpace.xl, children: [
                         TextAction(
                           app.isFavorite(v.ref) ? '간직함' : '간직하기',
                           color: on,
-                          icon: SpringPop(active: app.isFavorite(v.ref), child: Icon(app.isFavorite(v.ref) ? Icons.bookmark : Icons.bookmark_border, size: 20, color: on)),
+                          icon: SpringPop(active: app.isFavorite(v.ref), child: Icon(app.isFavorite(v.ref) ? Icons.bookmark : Icons.bookmark_border, size: AppSize.icon, color: on)),
                           onTap: () => app.toggleFavorite(v.ref),
                         ),
                         TextAction('카드로 나누기', color: on, onTap: () => showVerseCard(context, v, season)),
@@ -132,20 +133,20 @@ class _EntryPageState extends State<EntryPage> {
                   const SizedBox(height: AppSpace.lg),
                 ],
                 if (found != null && found.level != Level.normal) ...[const SupportNote(), const SizedBox(height: AppSpace.xl)],
-                Text(links.isEmpty ? '이날의 감사' : links.length == 3 ? '세 가지 감사에 닿은 말씀' : '${links.map((i) => i + 1).join(', ')}번 감사에 닿은 말씀', style: AppText.headline),
+                FlowText(links.isEmpty ? '이날의 감사' : links.length == 3 ? '세 가지 감사에 닿은 말씀' : '${links.map((i) => i + 1).join(', ')}번 감사에 닿은 말씀', style: AppText.headline),
                 const SizedBox(height: AppSpace.sm),
                 for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
                 const SizedBox(height: AppSpace.xxl),
-                const Text('앞뒤 말씀', style: AppText.headline),
+                const FlowText('앞뒤 말씀', style: AppText.headline),
                 const SizedBox(height: AppSpace.md),
                 VerseContext(v),
                 const SizedBox(height: AppSpace.xxl),
-                const Text('기도', style: AppText.headline),
+                const FlowText('기도', style: AppText.headline),
                 const SizedBox(height: AppSpace.md),
                 FlowText(v.question, style: AppText.body),
                 const SizedBox(height: AppSpace.md),
                 Container(
-                  decoration: BoxDecoration(color: AppColors.card, border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(4)),
+                  decoration: BoxDecoration(color: AppColors.card, border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(AppSize.radius)),
                   child: TextField(
                     controller: _prayer,
                     minLines: 5,
@@ -170,7 +171,7 @@ class _EntryPageState extends State<EntryPage> {
     );
   }
 
-  static TextStyle _verseStyle(String t, Color c) => AppText.verse.copyWith(color: c, fontSize: t.length < 50 ? 28 : t.length < 100 ? 24 : 20);
+  static TextStyle _verseStyle(String t, Color c) => (t.length < 50 ? AppText.verseLarge : t.length < 100 ? AppText.verse : AppText.verseMedium).copyWith(color: c);
 }
 
 /// 앞뒤 구절 사이에 놓인 말씀과 해설
@@ -179,10 +180,10 @@ class VerseContext extends StatelessWidget {
   final Verse v;
   @override
   Widget build(BuildContext context) {
-    final soft = AppText.verse.copyWith(fontSize: 16, color: AppColors.inkFaint);
+    final soft = AppText.verseSmall.copyWith(color: AppColors.inkFaint);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       for (final b in v.before) FlowText('${b.n}  ${b.text}', style: soft),
-      Padding(padding: const EdgeInsets.symmetric(vertical: AppSpace.sm), child: FlowText('${v.ref.split(':').last}  ${v.text}', style: AppText.verse.copyWith(fontSize: 16, fontWeight: FontWeight.w800))),
+      Padding(padding: const EdgeInsets.symmetric(vertical: AppSpace.sm), child: FlowText('${v.ref.split(':').last}  ${v.text}', style: AppText.verseSmall.copyWith(fontWeight: FontWeight.w800))),
       for (final a in v.after) FlowText('${a.n}  ${a.text}', style: soft),
       const SizedBox(height: AppSpace.lg),
       FlowText(v.context, style: AppText.body),

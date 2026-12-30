@@ -27,9 +27,9 @@ class _CalendarTabState extends State<CalendarTab> {
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.xl, AppSpace.xl, AppSpace.xxxl), children: [
       Text('${_month.year}년', style: AppText.label),
       Row(children: [
-        Expanded(child: Text('${_month.month}월', style: AppText.title)),
-        IconButton(tooltip: '지난달', onPressed: () => _move(-1), icon: const Icon(Icons.chevron_left, color: AppColors.ink)),
-        IconButton(tooltip: '다음 달', onPressed: canNext ? () => _move(1) : null, icon: Icon(Icons.chevron_right, color: canNext ? AppColors.ink : AppColors.line)),
+        Expanded(child: FlowText('${_month.month}월', style: AppText.title)),
+        IconButton(tooltip: '지난달', onPressed: () => _move(-1), icon: const Icon(Icons.chevron_left, size: AppSize.icon, color: AppColors.ink)),
+        IconButton(tooltip: '다음 달', onPressed: canNext ? () => _move(1) : null, icon: Icon(Icons.chevron_right, size: AppSize.icon, color: canNext ? AppColors.ink : AppColors.line)),
       ]),
       const SizedBox(height: AppSpace.lg),
       Row(children: [for (final w in ['일', '월', '화', '수', '목', '금', '토']) Expanded(child: Center(child: Text(w, style: AppText.caption)))]),
@@ -39,7 +39,7 @@ class _CalendarTabState extends State<CalendarTab> {
           for (var c = 0; c < 7; c++)
             Expanded(child: () {
               final n = r * 7 + c - lead + 1;
-              if (n < 1 || n > days) return const SizedBox(height: 48);
+              if (n < 1 || n > days) return const SizedBox(height: AppSize.tap);
               final d = DateTime(_month.year, _month.month, n), e = app.entryOn(d), s = Season.of(d), today = DateUtils.isSameDay(d, now);
               return Semantics(
                 button: e != null,
@@ -49,18 +49,18 @@ class _CalendarTabState extends State<CalendarTab> {
                   behavior: HitTestBehavior.opaque,
                   onTap: e == null ? null : () => _open(e.date),
                   child: Container(
-                    height: 44,
-                    margin: const EdgeInsets.all(2),
+                    height: AppSize.tap - AppSpace.xs,
+                    margin: const EdgeInsets.all(AppSpace.xs / 2),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: e == null ? null : s.field, borderRadius: BorderRadius.circular(4), border: today ? Border.all(color: AppColors.ink, width: 1.5) : null),
-                    child: FitLine('$n', alignment: Alignment.center, style: AppText.body.copyWith(fontWeight: e == null ? FontWeight.w400 : FontWeight.w600, color: e != null ? s.onField : d.isAfter(now) ? AppColors.inkFaint : AppColors.ink)),
+                    decoration: BoxDecoration(color: e == null ? null : s.field, borderRadius: BorderRadius.circular(AppSize.radius), border: today ? Border.all(color: AppColors.ink, width: 1.5) : null),
+                    child: FitLine('$n', alignment: Alignment.center, style: AppText.figure.copyWith(fontWeight: e == null ? FontWeight.w400 : FontWeight.w600, color: e != null ? s.onField : d.isAfter(now) ? AppColors.inkFaint : AppColors.ink)),
                   ),
                 ),
               );
             }()),
         ]),
       const SizedBox(height: AppSpace.xl),
-      Text(list.isEmpty ? '이달에는 아직 기록이 없어요' : '${list.length}일의 감사', style: AppText.headline),
+      FlowText(list.isEmpty ? '이달에는 아직 기록이 없어요' : '${list.length}일의 감사', style: AppText.headline),
       const SizedBox(height: AppSpace.sm),
       for (final e in list) ...[
         const Hairline(),
@@ -72,7 +72,7 @@ class _CalendarTabState extends State<CalendarTab> {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpace.lg),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                SizedBox(width: 48, child: Text('${e.day.day}', style: AppText.numeral.copyWith(fontSize: 24))),
+                NumberColumn('${e.day.day}'),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     FlowText(e.items.join(', '), style: AppText.body, maxLines: 2),

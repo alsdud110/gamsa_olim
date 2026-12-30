@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tokens.dart';
+import 'line_break.dart';
 import 'motion.dart';
 import 'parts.dart';
 
@@ -12,12 +13,12 @@ Future<int?> pickTime(BuildContext context, int now) {
     (c) => Padding(
       padding: const EdgeInsets.all(AppSpace.xl),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Text('알림 시각', style: AppText.headline),
+        const FlowText('알림 시각', style: AppText.headline),
         SizedBox(
-          height: 200,
+          height: AppSize.wheel,
           child: ListWheelScrollView.useDelegate(
             controller: FixedExtentScrollController(initialItem: now ~/ 30),
-            itemExtent: 48,
+            itemExtent: AppSize.tap,
             physics: const FixedExtentScrollPhysics(),
             overAndUnderCenterOpacity: .35,
             onSelectedItemChanged: (i) => picked = i % 48 * 30,

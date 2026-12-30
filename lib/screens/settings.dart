@@ -57,7 +57,7 @@ class Settings extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context), at = app.reminder;
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.xl, AppSpace.xl, AppSpace.xxxl), children: [
-      const Text('설정', style: AppText.title),
+      const FlowText('설정', style: AppText.title),
       const _Head('알림'),
       _Row(at == null ? '매일 알림 켜기' : '매일 ${koTime(at)}', at == null ? null : '바꾸기', () async {
         final m = await pickTime(context, at ?? 21 * 60 + 30);
@@ -82,7 +82,7 @@ class Settings extends StatelessWidget {
       const CallLine('정신건강위기상담전화', '1577-0199'),
       const Hairline(),
       const _Head('이 앱에 쓴 것'),
-      const FlowText('성경 본문은 『성경전서 개역한글판』(대한성서공회)이에요. 말씀을 고르는 일은 휴대폰 안의 EmbeddingGemma 2(Google, Apache 2.0)가 해요. 해설과 묵상 질문은 성경 본문이 아니에요.', style: AppText.caption),
+      const FlowText('성경 본문은 『성경전서 개역한글판』(대한성서공회)이에요. 말씀을 고르는 일은 휴대폰 안의 EmbeddingGemma\u00A02(Google, Apache 2.0)가 해요. 해설과 묵상 질문은 성경 본문이 아니에요.', style: AppText.caption),
       const SizedBox(height: AppSpace.md),
       const Hairline(),
       _Row('오픈소스 라이선스', null, () => showLicensePage(context: context, applicationName: '감사올림')),
@@ -94,7 +94,7 @@ class _Head extends StatelessWidget {
   const _Head(this.text);
   final String text;
   @override
-  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(top: AppSpace.xxl, bottom: AppSpace.sm), child: Text(text, style: AppText.headline));
+  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(top: AppSpace.xxl, bottom: AppSpace.sm), child: FlowText(text, style: AppText.headline));
 }
 
 class _Row extends StatelessWidget {
@@ -110,7 +110,7 @@ class _Row extends StatelessWidget {
       onTap: onTap,
       child: Column(children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
+          constraints: const BoxConstraints(minHeight: AppSize.button),
           child: Row(children: [Expanded(child: Text(label, style: AppText.body)), if (value != null) Text(value!, style: AppText.label)]),
         ),
         const Hairline(),

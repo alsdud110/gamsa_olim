@@ -42,7 +42,7 @@ abstract final class Reminder {
       await _plugin.zonedSchedule(
         id: _id,
         title: '오늘 감사한 일 세 가지',
-        body: '짧게 적어도 괜찮아요.',
+        body: '짧게 적어도 괜찮아요',
         scheduledDate: at,
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails('daily', '매일 감사 알림', channelDescription: '정한 시각에 하루 한 번 알려요'),
