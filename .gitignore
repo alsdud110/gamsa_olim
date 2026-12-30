@@ -1,0 +1,25 @@
+.DS_Store
+.atom/
+.buildlog/
+.history
+*.iml
+.idea/
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/key.properties
+*.jks
+app.*.symbols
+app.*.map.json
+# 도구
+node_modules/
+tool/.out/
+# 모델 (약 165MB, tool/get_model.sh 로 받는다)
+assets/model/*.litertlm

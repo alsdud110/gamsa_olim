@@ -1,0 +1,38 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'tokens.dart';
+
+/// 교회력 절기. 앱의 단 하나뿐인 강조색이 절기를 따라 바뀐다.
+enum Season {
+  advent('대림절', Color(0xFF4A3557), Color(0xFFF6F2F7)),
+  christmas('성탄절', Color(0xFFE2C46F), AppColors.ink),
+  lent('사순절', Color(0xFF4A3557), Color(0xFFF6F2F7)),
+  easter('부활절', Color(0xFFE2C46F), AppColors.ink),
+  pentecost('성령강림절', Color(0xFF8E3128), Color(0xFFFBF3F0)),
+  ordinary('연중', Color(0xFF2F4B3C), Color(0xFFF1F5EF));
+
+  const Season(this.label, this.field, this.onField);
+  final String label;
+  final Color field, onField;
+
+  static Season of(DateTime d) {
+    final day = DateTime.utc(d.year, d.month, d.day);
+    if ((d.month == 12 && d.day >= 25) || (d.month == 1 && d.day <= 5)) return christmas;
+    final fromEaster = day.difference(easterOf(d.year)).inDays;
+    if (fromEaster >= -46 && fromEaster < 0) return lent;
+    if (fromEaster >= 0 && fromEaster < 49) return easter;
+    if (fromEaster == 49) return pentecost;
+    final eve = DateTime.utc(d.year, 12, 24);
+    final fourth = eve.subtract(Duration(days: eve.weekday % 7)); // 성탄 전 마지막 주일
+    if (!day.isBefore(fourth.subtract(const Duration(days: 21)))) return advent;
+    return ordinary;
+  }
+}
+
+/// 그레고리력 부활절 (Meeus/Jones/Butcher)
+DateTime easterOf(int y) {
+  final a = y % 19, b = y ~/ 100, c = y % 100, d = b ~/ 4, e = b % 4, f = (b + 8) ~/ 25, g = (b - f + 1) ~/ 3;
+  final h = (19 * a + b - d - g + 15) % 30, i = c ~/ 4, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = (a + 11 * h + 22 * l) ~/ 451;
+  final n = h + l - 7 * m + 114;
+  return DateTime.utc(y, n ~/ 31, n % 31 + 1);
+}

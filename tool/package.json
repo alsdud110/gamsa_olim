@@ -1,0 +1,1 @@
+{"name":"gamsa-olim-tool","private":true,"type":"module","scripts":{"build":"node build_verses.mjs","eval":"node eval.mjs e5"},"dependencies":{"@huggingface/transformers":"4.4.0"}}
