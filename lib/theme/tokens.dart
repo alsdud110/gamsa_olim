@@ -19,6 +19,7 @@ abstract final class AppSpace {
 /// 간격이 아닌 고정 크기. 누르는 자리는 tap 이상
 abstract final class AppSize {
   static const radius = 10.0, icon = 20.0, tap = 48.0, button = 56.0, number = 40.0, wheel = 200.0, photoGap = 184.0;
+  static const double verseGap = 256; // 말씀 아래, 풍경이 차지하는 높이
 }
 
 abstract final class AppText {

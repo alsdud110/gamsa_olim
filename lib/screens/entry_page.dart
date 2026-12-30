@@ -105,7 +105,7 @@ class _EntryPageState extends State<EntryPage> {
                         Flexible(child: FlowText('${koDate(e.day)}  ${Season.of(e.day).label}', textAlign: TextAlign.end, style: AppText.label.copyWith(color: on))),
                       ]),
                       Padding(
-                        padding: EdgeInsets.only(top: AppSpace.xxl, bottom: MediaQuery.textScalerOf(context).scale(AppSize.photoGap)),
+                        padding: EdgeInsets.only(top: AppSpace.xxl, bottom: MediaQuery.textScalerOf(context).scale(AppSize.verseGap)),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           if (found != null) BlurInText(v.text.keepAll, key: ValueKey(v.ref), style: _verseStyle(v.text, on)) else FlowText(v.text, style: _verseStyle(v.text, on)),
                           const SizedBox(height: AppSpace.xl),

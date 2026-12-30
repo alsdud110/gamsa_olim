@@ -103,7 +103,7 @@ class _TodayState extends State<Today> {
   /// 사진이 있는 윗면. 쓰는 동안은 지금 시간의 방이, 말씀을 받은 뒤에는 말씀의 풍경이 나온다
   Widget _photo(AppState app, Entry? e) {
     final v = e == null ? null : app.verse(e.verse), photo = v == null ? Photo.at(DateTime.now()) : Photo.of(v), on = photo.on;
-    final gap = MediaQuery.textScalerOf(context).scale(AppSize.photoGap);
+    final gap = MediaQuery.textScalerOf(context).scale(AppSize.verseGap);
     return AnnotatedRegion(
       value: photo.bars,
       child: PhotoField(
@@ -132,14 +132,12 @@ class _TodayState extends State<Today> {
                   button: true,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date))),
+                    onTap: () => _open(e!),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       const SizedBox(height: AppSpace.lg, width: double.infinity),
                       FlowText(v.text, style: AppText.verse.copyWith(color: on)),
                       const SizedBox(height: AppSpace.lg),
                       Text(fullRef(v.ref), style: AppText.headline.copyWith(color: on)),
-                      const SizedBox(height: AppSpace.md),
-                      Text(e!.prayer.isEmpty ? '묵상하고 기도 적기' : '말씀과 기도 다시 보기', style: AppText.label.copyWith(color: on, decoration: TextDecoration.underline, decorationColor: on)),
                       SizedBox(height: gap),
                     ]),
                   ),
@@ -195,7 +193,10 @@ class _TodayState extends State<Today> {
     if (_editing && !_busy) Center(child: TextAction('그만두기', color: AppColors.inkSoft, onTap: () => setState(() => _editing = false))),
   ];
 
+  void _open(Entry e) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EntryPage(date: e.date)));
+
   List<Widget> _done(Entry e) => [
+    LinkRow(e.prayer.isEmpty ? '묵상하고 기도 적기' : '말씀과 기도 다시 보기', onTap: () => _open(e)),
     for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],
     TextAction('감사 고쳐 쓰기', color: AppColors.inkSoft, onTap: () {
       _fill(e.items);
