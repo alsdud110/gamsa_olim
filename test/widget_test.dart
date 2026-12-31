@@ -133,7 +133,7 @@ void main() {
     final app = await open(t);
     await t.tap(find.text('감사 올리기'));
     await t.pump(const Duration(milliseconds: 500));
-    expect(find.text('첫 번째 감사가 비어 있어요'), findsOneWidget);
+    expect(find.text('첫 번째 감사가 비어 있어요'.keepAll), findsOneWidget);
     expect(app.today, isNull);
     await t.pump(const Duration(seconds: 3));
   });

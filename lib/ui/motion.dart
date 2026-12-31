@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 
 import '../theme/tokens.dart';
+import 'line_break.dart';
 
 /// 모션 규칙 한 곳에 모음.
 ///
@@ -102,7 +103,7 @@ class _Pill extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               border: dark ? null : Border.all(color: AppColors.ink, width: 1.2),
             ),
-            child: Text(message, style: AppText.label.copyWith(color: dark ? Colors.white : AppColors.ink, fontSize: 14)),
+            child: Text(message.keepAll, style: AppText.label.copyWith(color: dark ? Colors.white : AppColors.ink, fontSize: 14)),
           ),
         ),
       );

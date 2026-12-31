@@ -83,7 +83,7 @@ class _CalendarTabState extends State<CalendarTab> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     FlowText(e.items.join(', '), style: AppText.body, maxLines: 2),
                     const SizedBox(height: AppSpace.xs),
-                    Text(fullRef(e.verse), style: AppText.caption),
+                    Text(fullRef(e.verse).keepAll, style: AppText.caption),
                   ]),
                 ),
               ]),

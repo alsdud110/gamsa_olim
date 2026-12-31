@@ -31,7 +31,7 @@ class Favorites extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 FlowText(v.text, style: AppText.verseMedium),
                 const SizedBox(height: AppSpace.sm),
-                Text(fullRef(v.ref), style: AppText.label),
+                Text(fullRef(v.ref).keepAll, style: AppText.label),
               ]),
             ),
           ),

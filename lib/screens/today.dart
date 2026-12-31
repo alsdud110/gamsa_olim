@@ -136,7 +136,7 @@ class _TodayState extends State<Today> {
                       const SizedBox(height: AppSpace.lg, width: double.infinity),
                       FlowText(v.text, style: AppText.verse.copyWith(color: on)),
                       const SizedBox(height: AppSpace.lg),
-                      Text(fullRef(v.ref), style: AppText.headline.copyWith(color: on)),
+                      Text(fullRef(v.ref).keepAll, style: AppText.headline.copyWith(color: on)),
                       SizedBox(height: gap),
                     ]),
                   ),
@@ -185,7 +185,7 @@ class _TodayState extends State<Today> {
           ? Row(mainAxisSize: MainAxisSize.min, children: [
               const LinearSpinner(size: AppSize.icon, color: AppColors.onInk),
               const SizedBox(width: AppSpace.md),
-              Flexible(child: Text('세 가지를 함께 읽고 있어요', style: AppText.body.copyWith(color: AppColors.onInk))),
+              Flexible(child: Text('세 가지를 함께 읽고 있어요'.keepAll, style: AppText.body.copyWith(color: AppColors.onInk))),
             ])
           : null,
     ),

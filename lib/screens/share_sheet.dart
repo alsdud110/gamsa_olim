@@ -42,7 +42,7 @@ Future<void> showVerseCard(BuildContext context, Verse v) {
                       ),
                     ),
                     const SizedBox(height: AppSpace.md),
-                    Text('${fullRef(v.ref)}  개역한글', style: AppText.label.copyWith(color: photo.on)),
+                    Text('${fullRef(v.ref)}  개역한글'.keepAll, style: AppText.label.copyWith(color: photo.on)),
                     Text('감사올림', style: AppText.label.copyWith(fontFamily: AppText.serif, color: photo.on)),
                     const Spacer(flex: 2),
                   ]),
