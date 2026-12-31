@@ -23,7 +23,12 @@ class _TodayState extends State<Today> {
   final _c = List.generate(3, (_) => TextEditingController()), _f = List.generate(3, (_) => FocusNode());
   bool _editing = false, _busy = false, _filled = false;
 
-  static const _hints = ['고마웠던 사람', '다행이었던 일', '작게 웃은 순간'];
+  // 정해진 주제처럼 보이지 않게 칸마다 여러 예시를 돌아가며 쓴다
+  static const _hints = [
+    ['먼저 안부를 물어 준 친구', '따뜻한 아침밥', '무사히 끝난 하루'],
+    ['맑게 갠 하늘', '제때 온 버스', '푹 자고 일어난 아침'],
+    ['동료가 건넨 커피 한 잔', '아이의 엉뚱한 말', '작게 웃은 순간'],
+  ];
 
   @override
   void didChangeDependencies() {
@@ -169,7 +174,7 @@ class _TodayState extends State<Today> {
                 onSubmitted: (_) => i < 2 ? _f[i + 1].requestFocus() : _f[i].unfocus(),
                 onChanged: (_) => entry == null ? AppScope.read(context).saveDraft([for (final c in _c) c.text]) : null,
                 style: AppText.body,
-                decoration: InputDecoration(hintText: _hints[i], hintStyle: AppText.body.copyWith(color: AppColors.inkFaint), border: InputBorder.none, counterText: '', isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: AppSpace.sm)),
+                decoration: InputDecoration(hint: TypewriterText(_hints[i][0], more: _hints[i].sublist(1), loop: true, delay: Duration(milliseconds: 700 * i), perChar: const Duration(milliseconds: 110), style: AppText.body.copyWith(color: AppColors.inkFaint)), border: InputBorder.none, counterText: '', isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: AppSpace.sm)),
               ),
             ),
           ]),

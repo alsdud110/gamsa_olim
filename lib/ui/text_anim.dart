@@ -101,7 +101,7 @@ class _LineStaggerState extends State<LineStagger> with SingleTickerProviderStat
 
 /// 3. 타자기.
 class TypewriterText extends StatefulWidget {
-  const TypewriterText(this.text, {super.key, required this.style, this.delay = Duration.zero, this.perChar = const Duration(milliseconds: 55), this.textAlign, this.loop = false});
+  const TypewriterText(this.text, {super.key, required this.style, this.delay = Duration.zero, this.perChar = const Duration(milliseconds: 55), this.textAlign, this.loop = false, this.more = const []});
   final String text;
   final TextStyle style;
   final Duration delay;
@@ -111,16 +111,21 @@ class TypewriterText extends StatefulWidget {
   /// 다 쓰면 잠시 두었다 지우고 다시 쓴다
   final bool loop;
 
+  /// loop 일 때 지운 뒤 차례로 바꿔 쓸 문구
+  final List<String> more;
+
   @override
   State<TypewriterText> createState() => _TypewriterTextState();
 }
 
 class _TypewriterTextState extends State<TypewriterText> with SingleTickerProviderStateMixin, _DelayedPlay {
   @override
-  Duration get playDuration => widget.perChar * widget.text.characters.length;
+  Duration get playDuration => widget.perChar * _text.characters.length;
   @override
   Duration get playDelay => widget.delay;
   Timer? _again;
+  var _i = 0;
+  String get _text => _i == 0 ? widget.text : widget.more[_i - 1];
 
   @override
   void initState() {
@@ -128,7 +133,14 @@ class _TypewriterTextState extends State<TypewriterText> with SingleTickerProvid
     if (widget.loop) {
       c.addStatusListener((s) {
         if (s == AnimationStatus.completed) _again = Timer(const Duration(milliseconds: 1600), () => c.reverse());
-        if (s == AnimationStatus.dismissed) _again = Timer(const Duration(milliseconds: 600), () => c.forward());
+        if (s == AnimationStatus.dismissed) {
+          _again = Timer(const Duration(milliseconds: 600), () {
+            setState(() => _i = (_i + 1) % (widget.more.length + 1));
+            c
+              ..duration = playDuration
+              ..forward();
+          });
+        }
       });
     }
   }
@@ -141,7 +153,7 @@ class _TypewriterTextState extends State<TypewriterText> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    final chars = widget.text.characters.toList();
+    final chars = _text.characters.toList();
     return AnimatedBuilder(
       animation: c,
       builder: (_, _) {
