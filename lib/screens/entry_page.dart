@@ -136,7 +136,7 @@ class _EntryPageState extends State<EntryPage> {
                   const SizedBox(height: AppSpace.lg),
                 ],
                 // 의심 단계는 평범한 날도 자주 걸려서 상담 안내는 뚜렷·위기에만 보인다
-                if (found != null && (found.level == Level.hard || found.level == Level.crisis)) ...[const SupportNote(), const SizedBox(height: AppSpace.xl)],
+                if (found != null && (found.level == Level.hard || found.level == Level.crisis)) ...[SupportNote(crisis: found.level == Level.crisis), const SizedBox(height: AppSpace.xl)],
                 FlowText(links.isEmpty ? (DateUtils.isSameDay(e.day, DateTime.now()) ? '오늘의 감사' : '이날의 감사') : links.length == 3 ? '세 가지 감사에 닿은 말씀' : '${links.map((i) => i + 1).join(', ')}번 감사에 닿은 말씀', style: AppText.headline),
                 const SizedBox(height: AppSpace.sm),
                 for (var i = 0; i < 3; i++) ...[ThanksLine(i + 1, e.items[i]), const Hairline()],

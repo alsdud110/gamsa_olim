@@ -8,6 +8,7 @@ import 'package:gamsa_olim/data/journal.dart';
 import 'package:gamsa_olim/engine/engine.dart';
 import 'package:gamsa_olim/main.dart';
 import 'package:gamsa_olim/screens/entry_page.dart';
+import 'package:gamsa_olim/screens/support.dart';
 import 'package:gamsa_olim/ui/line_break.dart';
 import 'package:gamsa_olim/ui/parts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -118,6 +119,15 @@ void main() {
       expect(find.textContaining('109'.keepAll), findsWidgets);
     });
   }
+
+  testWidgets('위기일 때만 자살예방상담전화라고 쓰고, 번호는 늘 보인다', (t) async {
+    for (final crisis in [true, false]) {
+      await t.pumpWidget(MaterialApp(home: Material(child: SupportNote(crisis: crisis))));
+      expect(find.textContaining('자살'.keepAll), crisis ? findsOneWidget : findsNothing);
+      expect(find.textContaining('109'.keepAll), findsOneWidget);
+      checkBreaks(t);
+    }
+  });
 
   testWidgets('비어 있으면 알려주고 저장하지 않는다', (t) async {
     final app = await open(t);
