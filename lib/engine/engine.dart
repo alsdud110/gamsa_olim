@@ -118,7 +118,7 @@ class Engine {
     final names = guards.keys.toList();
     for (var k = 0; k < names.length; k++) {
       p[names[k]] = names[k] == 'crisis'
-          ? query.map((u) => _sigmoid(_dot('crisis', 0, u) + _crisisBias)).reduce(math.max)
+          ? [for (var i = 0; i < query.length; i++) _sigmoid(_dot('crisis', 0, classify[i]) + _dot('crisis', 1, query[i]) + _crisisBias)].reduce(math.max)
           : classify.map((u) => _sigmoid(_dot('guard', k, u) + _guardBias[k])).reduce(math.max);
     }
     final any = classify.map((u) => _sigmoid(_dot('guard', names.length, u) + _guardBias[names.length])).reduce(math.max);
