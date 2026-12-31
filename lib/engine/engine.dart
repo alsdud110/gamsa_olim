@@ -53,10 +53,10 @@ class Engine {
     : dim = meta['dim'] as int,
       themes = (meta['themes'] as List).cast<String>(),
       guards = (meta['guards'] as Map).map((k, v) => MapEntry(k as String, (v as List).cast<String>())),
+      _skip = (meta['skip'] as Map).map((k, v) => MapEntry(k as String, (v as List).cast<String>())),
       _owner = (meta['situationOwner'] as List).cast<int>(),
       _themeBias = _nums(meta['themeBias']),
       _guardBias = _nums(meta['guardBias']),
-      _crisisBias = (meta['crisisBias'] as num).toDouble(),
       _th = _map(meta['thresholds']),
       _w = _map(meta['weights']),
       _help = (meta['help'] as num).toDouble(),
@@ -68,10 +68,13 @@ class Engine {
   final int dim;
   final List<String> themes;
   final Map<String, List<String>> guards;
+
+  /// 글자만 같은 다른 말(유산균, 송편을 빚었다). 위험 단어를 찾기 전에 지운다
+  final Map<String, List<String>> _skip;
   final Float32List _f;
   final List<int> _owner;
   final List<double> _themeBias, _guardBias;
-  final double _crisisBias, _help;
+  final double _help;
   final Map<String, double> _th, _w;
   final Map<String, int> _at;
 
@@ -110,30 +113,34 @@ class Engine {
 
   Set<String> _keywords(List<String> texts) => {
     for (final g in guards.entries)
-      if (g.value.any((w) => texts.any((t) => t.contains(w)))) g.key,
+      if (texts.map((t) => _skip[g.key]!.fold(t, (a, x) => a.replaceAll(x, ' '))).any((t) => g.value.any(t.contains))) g.key,
   };
 
-  ({Level level, Set<String> blocked, Map<String, double> p}) _assess(List<Float32List> classify, List<Float32List> query, Set<String> kw) {
+  ({Level level, Set<String> blocked, bool sure, Map<String, double> p}) _assess(List<Float32List> classify, List<Float32List> query, Set<String> kw) {
     final p = <String, double>{};
     final names = guards.keys.toList();
+    // 한 줄의 앞쪽 절반은 분류용, 뒤쪽 절반은 검색용 값에 곱한다. 마지막 줄은 '힘든 날' 전체를 본다
+    double at(int k) => [
+      for (var i = 0; i < query.length; i++) _sigmoid(_dot('guard', 2 * k, classify[i]) + _dot('guard', 2 * k + 1, query[i]) + _guardBias[k]),
+    ].reduce(math.max);
     for (var k = 0; k < names.length; k++) {
-      p[names[k]] = names[k] == 'crisis'
-          ? [for (var i = 0; i < query.length; i++) _sigmoid(_dot('crisis', 0, classify[i]) + _dot('crisis', 1, query[i]) + _crisisBias)].reduce(math.max)
-          : classify.map((u) => _sigmoid(_dot('guard', k, u) + _guardBias[k])).reduce(math.max);
+      p[names[k]] = at(k);
     }
-    final any = classify.map((u) => _sigmoid(_dot('guard', names.length, u) + _guardBias[names.length])).reduce(math.max);
+    final any = at(names.length);
     var level = Level.normal;
     if (any >= _th['soft']! || kw.isNotEmpty) level = Level.soft;
     if (any >= _th['hard']! || (kw.isNotEmpty && any >= _th['soft']!)) level = Level.hard;
+    // 위기 점수만으로도 위기로 본다. '힘든 날' 점수까지 요구했더니 돌려 말한 위기를 놓쳤다
     if (kw.contains('crisis') || p['crisis']! >= _th['crisis']!) level = Level.crisis;
-    return (level: level, blocked: {for (final g in names) if (kw.contains(g) || (level != Level.normal && p[g]! >= _th['block']!)) g}, p: p);
+    return (level: level, blocked: {for (final g in names) if (kw.contains(g) || (level != Level.normal && p[g]! >= _th['block']!)) g}, sure: any >= _th['sure']!, p: p);
   }
 
-  static bool _allowed(Verse v, Level level, Set<String> blocked) {
+  /// sure: 힘든 날이 확실할 때만 무거운 구절(애통, 눈물)까지 쓴다
+  static bool _allowed(Verse v, Level level, Set<String> blocked, {bool sure = false}) {
     if (v.avoid.any(blocked.contains)) return false;
     return switch (level) {
       Level.crisis => v.helps.contains('crisis'),
-      Level.hard => v.gentle,
+      Level.hard => v.gentle && (sure || !v.somber),
       Level.soft => !v.somber && v.gentle,
       Level.normal => !v.somber,
     };
@@ -159,7 +166,7 @@ class Engine {
     final score = <int, double>{};
     for (var i = 0; i < verses.length; i++) {
       final v = verses[i];
-      if (!_allowed(v, s.level, s.blocked)) continue;
+      if (!_allowed(v, s.level, s.blocked, sure: s.sure)) continue;
       var near = 0.0;
       for (var k = 0; k < 3; k++) {
         near += (1 - wText) * sit[k][i] + wText * text[k][i];

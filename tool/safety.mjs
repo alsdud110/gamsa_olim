@@ -6,14 +6,16 @@ export function assess(probs, keywords, th, G) {
   let level = 'normal';
   if (any >= th.soft || keywords.length) level = 'soft';
   if (any >= th.hard || (keywords.length && any >= th.soft)) level = 'hard';
+  // 위기 점수만으로도 위기로 본다. '힘든 날' 점수까지 요구했더니 돌려 말한 위기를 놓쳤다
   if (keywords.includes('crisis') || at('crisis') >= th.crisis) level = 'crisis';
   const blocked = G.filter((g, k) => keywords.includes(g) || (level !== 'normal' && p[k] >= th.block));
-  return {level, blocked, p: Object.fromEntries(G.map((g, k) => [g, p[k]]))};
+  // 확실할 때만 무거운 구절(애통, 눈물)까지 쓴다. 애매하면 같은 위로라도 부드러운 구절을 쓴다
+  return {level, blocked, sure: any >= th.sure, p: Object.fromEntries(G.map((g, k) => [g, p[k]]))};
 }
 export function allowed(v, s) {
   if (v.avoid.some(x => s.blocked.includes(x))) return false;
   if (s.level === 'crisis') return v.helps.includes('crisis');
-  if (s.level === 'hard') return v.gentle;
+  if (s.level === 'hard') return v.gentle && (s.sure || !v.somber);
   if (s.level === 'soft') return !v.somber && v.gentle;
   return !v.somber;
 }

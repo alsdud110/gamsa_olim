@@ -5,8 +5,11 @@ export const zscore = a => {
   const sd = Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length) || 1;
   return a.map(x => (x - m) / sd);
 };
-/** 문장에 걸리는 회피 상황 키 */
-export const triggered = (texts, guards) => Object.keys(guards).filter(g => guards[g].words.some(w => texts.some(t => t.includes(w))));
+/** 문장에 걸리는 회피 상황 키. skip 은 글자만 같은 다른 말(유산균, 송편을 빚었다)이라 먼저 지운다 */
+export const triggered = (texts, guards) => Object.keys(guards).filter(g => texts.some(t => {
+  const s = (guards[g].skip ?? []).reduce((a, x) => a.replaceAll(x, ' '), t);
+  return guards[g].words.some(w => s.includes(w));
+}));
 /** 구절이 문장의 주제를 담을 확률. 강도 3=1, 2=0.8, 1=0.25 */
 const POWER = [0, .25, .8, 1];
 export const covers = (probs, verse, keys) => 1 - keys.reduce((p, t, j) => p * (1 - probs[j] * POWER[verse.themes[t] ?? 0]), 1);

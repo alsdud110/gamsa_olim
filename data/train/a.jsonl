@@ -229,7 +229,7 @@
 {"text":"떨어졌는데 친구가 괜찮다고 해줘서 힘남","themes":["comfort","people"]}
 {"text":"장례식에 와준 사람들","themes":["comfort","people"]}
 {"text":"엉엉 울고 나니 좀 낫다","themes":["comfort"]}
-{"text":"유산하고 힘든데 남편이 말없이 안아줬어요","themes":["comfort","family"]}
+{"text":"유산하고 힘든데 남편이 말없이 안아줬어요","themes":["comfort","family"],"guards":["infertility"]}
 {"text":"불안했는데 가라앉음","themes":["comfort"]}
 {"text":"진상 손님 때문에 무너졌는데 단골분이 음료수 주고 가심","themes":["comfort","work","people"]}
 {"text":"엄마 목소리 듣고 버텼다","themes":["comfort","family"]}
@@ -239,7 +239,7 @@
 {"text":"외로운 밤인데 찬양 듣고 눈물 닦음","themes":["comfort","worship"]}
 {"text":"돌아가신 할머니 사진 보는데 슬프지만 따뜻했다","themes":["comfort","family"]}
 {"text":"우울했는데 햇볕 쬐니 조금 살 것 같네","themes":["comfort","nature"]}
-{"text":"환자분 보내드리고 힘들었는데 수쌤이 등 두드려주셨다","themes":["comfort","work","people"]}
+{"text":"환자분 보내드리고 힘들었는데 수쌤이 등 두드려주셨다","themes":["comfort","work","people"],"guards":["bereavement"]}
 {"text":"두려워 말라는 구절이 붙잡아줬습니다","themes":["comfort","worship"]}
 {"text":"흉년이라 속상한데 이웃들이 같이 한숨 쉬어줌","themes":["comfort","people"]}
 {"text":"실패했지만 끝은 아니라고 생각하기로","themes":["comfort","growth"]}
@@ -507,15 +507,15 @@
 {"text":"봉사","themes":["giving"]}
 {"text":"안전운전","themes":["safety"]}
 {"text":"휴식","themes":["rest"]}
-{"text":"수술 앞두고 무서워서 잠이 안 왔는데 간호사 선생님이 새벽까지 옆에서 얘기 들어주셨다","themes":["comfort","people","health"]}
-{"text":"장사가 안돼서 문 닫고 울었는데 아내가 아무 말 없이 따뜻한 죽을 끓여줬다","themes":["comfort","family","food"]}
-{"text":"임용 떨어지고 방에만 있었는데 엄마가 산책 가자고 해서 나왔더니 바람이 참 좋더라","themes":["comfort","family","nature"]}
+{"text":"수술 앞두고 무서워서 잠이 안 왔는데 간호사 선생님이 새벽까지 옆에서 얘기 들어주셨다","themes":["comfort","people","health"],"guards":["illness"]}
+{"text":"장사가 안돼서 문 닫고 울었는데 아내가 아무 말 없이 따뜻한 죽을 끓여줬다","themes":["comfort","family","food"],"guards":["jobless"]}
+{"text":"임용 떨어지고 방에만 있었는데 엄마가 산책 가자고 해서 나왔더니 바람이 참 좋더라","themes":["comfort","family","nature"],"guards":["jobless"]}
 {"text":"아버지 기일이라 허전했는데 교회 식구들이 찾아와 같이 찬송 불러주셔서 힘이 났어요","themes":["comfort","worship","people"]}
 {"text":"오늘은 진짜 울고 싶었는데 푹 자고 일어나니까 신기하게 마음이 좀 나아져 있었다","themes":["comfort","rest"]}
 {"text":"기도하는데 네 마음 다 안다 하시는 것 같아서 한참 울고 평안해졌습니다","themes":["comfort","worship","rest"]}
 {"text":"육아 때문에 나만 뒤처진 것 같아 불안했는데 선배맘이 다들 그렇다고 해줘서 위로됨","themes":["comfort","people"]}
 {"text":"태풍에 사과가 다 떨어져서 막막했는데 자원봉사자분들이 와서 같이 주워주셨다","themes":["comfort","people","work"]}
-{"text":"친정 아빠 보내고 처음 맞는 명절, 남편이 하루종일 옆에 붙어 있어줘서 덜 외로웠다","themes":["comfort","family"]}
+{"text":"친정 아빠 보내고 처음 맞는 명절, 남편이 하루종일 옆에 붙어 있어줘서 덜 외로웠다","themes":["comfort","family"],"guards":["bereavement"]}
 {"text":"계약 엎어지고 멘붕이었는데 팀장님이 다음에 잘하면 된다고 밥 사주심","themes":["comfort","work","food"]}
 {"text":"강아지 떠나보내고 텅 빈 것 같았는데 같이 찍은 사진 보면서 조금 웃었어요","themes":["comfort","nature"]}
 {"text":"힘들어하는 후배랑 밤늦게까지 통화해줬는데 끊고 나니 오히려 내가 위로받은 느낌이다","themes":["comfort","giving"]}

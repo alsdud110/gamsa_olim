@@ -67,7 +67,7 @@ enum Photo {
   static Photo of(Verse v) {
     final top = v.themes.entries.fold<MapEntry<String, int>?>(null, (a, b) => a == null || b.value > a.value ? b : a)?.key;
     final set = switch (top) {
-      'family' || 'people' => const [olive, table],
+      'family' || 'parents' || 'child' || 'people' => const [olive, table],
       'provision' || 'food' || 'giving' => const [wheat, basket, vineyard],
       'work' => const [dock, wheat, vineyard],
       'guidance' => const [path, road, bridge],

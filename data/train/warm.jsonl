@@ -1,0 +1,665 @@
+{"text":"집에 가면 기다려 주는 식구들이 있어 감사","themes":["family","day"],"guards":[]}
+{"text":"현관문 열면 아이들이 달려와서 감사합니다","themes":["family","joy"],"guards":[]}
+{"text":"엄마 아빠가 오래오래 건강하셔서 감사","themes":["family","health"],"guards":[]}
+{"text":"부모님 두 분 다 정정하셔서 감사합니다","themes":["family","health"],"guards":[]}
+{"text":"우리 가족 아무도 아프지 않아서 감사","themes":["family","health"],"guards":[]}
+{"text":"식구들 모두 별 탈 없이 지내서 감사","themes":["family","safety"],"guards":[]}
+{"text":"온 가족이 무탈하게 한 주를 보냈다","themes":["family","safety","day"],"guards":[]}
+{"text":"부모님이 늘 내 편이어서 감사","themes":["family"],"guards":[]}
+{"text":"부모님 사랑 받으며 자란 것에 감사","themes":["family"],"guards":[]}
+{"text":"나를 낳고 길러 주신 부모님께 감사","themes":["family"],"guards":[]}
+{"text":"남편이 옆에 있어 든든하다","themes":["family"],"guards":[]}
+{"text":"아내가 늘 웃는 얼굴로 맞아 줘요","themes":["family","joy"],"guards":[]}
+{"text":"힘들 때 기댈 수 있는 가족이 있다","themes":["family","comfort"],"guards":[]}
+{"text":"사랑하는 사람과 한집에 살아서 감사","themes":["family","provision"],"guards":[]}
+{"text":"함께 늙어 갈 사람이 있어 감사합니다","themes":["family"],"guards":[]}
+{"text":"아이들이 바르게 자라 줘서 감사","themes":["family","growth"],"guards":[]}
+{"text":"아이가 건강하게 태어나 줘서 감사","themes":["family","health"],"guards":[]}
+{"text":"딸이 안마해 준다고 고사리손으로 두드려 줬다","themes":["family","joy"],"guards":[]}
+{"text":"아들이 내 손을 꼭 잡고 걸었다","themes":["family"],"guards":[]}
+{"text":"아이가 엄마 최고라고 해 줬어요","themes":["family","joy"],"guards":[]}
+{"text":"아이가 그림 편지를 써 줬다","themes":["family","joy"],"guards":[]}
+{"text":"남편이 아이 목욕을 시켜 줬다","themes":["family"],"guards":[]}
+{"text":"남편이 빨래를 널어 줬어요","themes":["family"],"guards":[]}
+{"text":"아내가 도시락을 싸 줬다","themes":["family","food"],"guards":[]}
+{"text":"아빠가 역까지 데려다주셨다","themes":["family"],"guards":[]}
+{"text":"엄마가 데리러 와 주셨어요","themes":["family"],"guards":[]}
+{"text":"오빠가 고장 난 컴퓨터를 고쳐 줬다","themes":["family"],"guards":[]}
+{"text":"형이 밥을 사 줬다","themes":["family","food"],"guards":[]}
+{"text":"누나가 옷을 물려줬어요","themes":["family","provision"],"guards":[]}
+{"text":"할아버지께서 용돈을 주셨다","themes":["family","provision"],"guards":[]}
+{"text":"장인어른이 김장 김치를 보내 주셨다","themes":["family","food"],"guards":[]}
+{"text":"조카가 놀러 와서 집이 시끌벅적했다","themes":["family","joy"],"guards":[]}
+{"text":"가족 단톡방이 하루 종일 즐거웠다","themes":["family","joy"],"guards":[]}
+{"text":"엄마와 시장에 다녀왔어요","themes":["family"],"guards":[]}
+{"text":"아빠와 산에 올랐다","themes":["family","nature"],"guards":[]}
+{"text":"부모님과 저녁 산책을 했다","themes":["family","rest"],"guards":[]}
+{"text":"동생 졸업식에 다녀왔다","themes":["family","joy"],"guards":[]}
+{"text":"아이의 첫 발표회를 봤어요","themes":["family","joy"],"guards":[]}
+{"text":"아이가 혼자 신발을 신었다","themes":["family","growth"],"guards":[]}
+{"text":"아이가 채소를 잘 먹었어요","themes":["family","food"],"guards":[]}
+{"text":"가족들이 서로 아껴 줘서 감사","themes":["family"],"guards":[]}
+{"text":"명절에 온 친척이 모였다","themes":["family","joy"],"guards":[]}
+{"text":"시부모님이 잘 대해 주셔서 감사","themes":["family"],"guards":[]}
+{"text":"부부가 함께 장을 봤다","themes":["family"],"guards":[]}
+{"text":"사랑받고 있다는 걸 느낀 하루","themes":["family","joy"],"guards":[]}
+{"text":"힘이 되는 친구가 곁에 있어 감사","themes":["people","comfort"],"guards":[]}
+{"text":"고민을 들어 주는 친구가 고맙다","themes":["people","comfort"],"guards":[]}
+{"text":"나를 응원해 주는 사람들이 있어 감사","themes":["people"],"guards":[]}
+{"text":"날 믿고 맡겨 주는 동료들이 있다","themes":["people","work"],"guards":[]}
+{"text":"언제든 전화할 수 있는 친구가 있어요","themes":["people"],"guards":[]}
+{"text":"따뜻한 말을 건네준 동료에게 감사","themes":["people","comfort"],"guards":[]}
+{"text":"내 편이 되어 주는 사람이 있어 든든하다","themes":["people"],"guards":[]}
+{"text":"다정한 이웃이 있어서 감사합니다","themes":["people"],"guards":[]}
+{"text":"좋은 팀을 만나서 일이 즐겁다","themes":["people","work"],"guards":[]}
+{"text":"오늘 만난 사람들이 모두 친절했다","themes":["people"],"guards":[]}
+{"text":"식당 아주머니가 반찬을 더 주셨다","themes":["people","food"],"guards":[]}
+{"text":"경비 아저씨가 반갑게 인사해 주셨어요","themes":["people"],"guards":[]}
+{"text":"길을 알려 준 분께 감사","themes":["people","guidance"],"guards":[]}
+{"text":"지갑을 주워 준 분이 계셔서 감사","themes":["people","safety"],"guards":[]}
+{"text":"친구가 책을 빌려줬다","themes":["people","growth"],"guards":[]}
+{"text":"옆자리 동료가 간식을 나눠 줬어요","themes":["people","food"],"guards":[]}
+{"text":"오랜만에 동창들을 만났다","themes":["people","joy"],"guards":[]}
+{"text":"친구가 이사를 도와줬다","themes":["people"],"guards":[]}
+{"text":"후배가 고맙다고 인사했다","themes":["people"],"guards":[]}
+{"text":"친구에게 손 편지를 받았어요","themes":["people","joy"],"guards":[]}
+{"text":"선생님께서 끝까지 가르쳐 주셨다","themes":["people","growth"],"guards":[]}
+{"text":"간호사 선생님이 친절해서 마음이 놓였다","themes":["people","health"],"guards":[]}
+{"text":"모두가 나를 배려해 줬다","themes":["people"],"guards":[]}
+{"text":"함께 웃을 수 있는 사람이 있어 감사","themes":["people","joy"],"guards":[]}
+{"text":"외롭지 않게 함께해 주는 친구들","themes":["people"],"guards":[]}
+{"text":"칭찬을 들어서 기분이 좋았다","themes":["people","joy"],"guards":[]}
+{"text":"내 말을 끝까지 들어 줘서 고마웠어요","themes":["people","comfort"],"guards":[]}
+{"text":"낯선 분이 짐을 들어 주셨다","themes":["people"],"guards":[]}
+{"text":"축하 메시지를 많이 받았다","themes":["people","joy"],"guards":[]}
+{"text":"아픈 곳 없이 지내게 하셔서 감사","themes":["health"],"guards":[]}
+{"text":"큰 병 없이 지내서 감사합니다","themes":["health"],"guards":[]}
+{"text":"오늘도 건강하게 일어났다","themes":["health","day"],"guards":[]}
+{"text":"검진 결과 이상 없음","themes":["health"],"guards":[]}
+{"text":"혈압이 정상으로 나왔어요","themes":["health"],"guards":[]}
+{"text":"기침이 멎었다","themes":["health"],"guards":[]}
+{"text":"무릎이 안 아파서 계단을 올랐다","themes":["health"],"guards":[]}
+{"text":"치과 치료가 끝났다","themes":["health"],"guards":[]}
+{"text":"다친 손가락이 다 아물었어요","themes":["health"],"guards":[]}
+{"text":"깁스를 풀었다","themes":["health"],"guards":[]}
+{"text":"열이 내려서 다행이다","themes":["health"],"guards":[]}
+{"text":"푹 쉬고 몸살이 나았다","themes":["health","rest"],"guards":[]}
+{"text":"내 손과 발이 잘 움직여서 감사","themes":["health","day"],"guards":[]}
+{"text":"말하고 듣고 볼 수 있어 감사합니다","themes":["health","day"],"guards":[]}
+{"text":"오늘도 만 보를 걸었어요","themes":["health"],"guards":[]}
+{"text":"수영하고 나니 개운하다","themes":["health","joy"],"guards":[]}
+{"text":"식욕이 돌아와서 밥을 맛있게 먹었다","themes":["health","food"],"guards":[]}
+{"text":"아버지 수술 경과가 좋다고 한다","themes":["family","health"],"guards":[]}
+{"text":"아이 감기가 똑 떨어졌어요","themes":["family","health"],"guards":[]}
+{"text":"할머니가 퇴원하셨다","themes":["family","health"],"guards":[]}
+{"text":"임신 중인데 아기가 잘 크고 있어요","themes":["family","health"],"guards":[]}
+{"text":"숨이 차지 않게 달렸다","themes":["health"],"guards":[]}
+{"text":"건강 주심에 감사","themes":["health"],"guards":[]}
+{"text":"스트레칭을 하니 몸이 풀렸다","themes":["health","rest"],"guards":[]}
+{"text":"출근할 곳이 있어 감사합니다","themes":["work","provision"],"guards":[]}
+{"text":"일이 있다는 것에 감사","themes":["work","provision"],"guards":[]}
+{"text":"내 자리가 있는 회사에 감사","themes":["work","provision"],"guards":[]}
+{"text":"맡겨 주신 일을 감당하게 하셔서 감사","themes":["work"],"guards":[]}
+{"text":"보고서를 다 썼다","themes":["work"],"guards":[]}
+{"text":"마감을 지켰어요","themes":["work"],"guards":[]}
+{"text":"어려운 업무를 해결했다","themes":["work"],"guards":[]}
+{"text":"면접을 잘 봤다","themes":["work"],"guards":[]}
+{"text":"성과를 인정받아 기뻤어요","themes":["work","joy"],"guards":[]}
+{"text":"첫 월급을 받았다","themes":["work","provision"],"guards":[]}
+{"text":"연봉이 올랐다","themes":["work","provision"],"guards":[]}
+{"text":"서류 합격 연락을 받았어요","themes":["work","prayer"],"guards":[]}
+{"text":"대학에 합격했다","themes":["growth","joy","prayer"],"guards":[]}
+{"text":"공무원 시험에 붙었어요","themes":["work","joy","prayer"],"guards":[]}
+{"text":"성적이 올랐다","themes":["work","growth"],"guards":[]}
+{"text":"숙제를 다 끝냈다","themes":["work"],"guards":[]}
+{"text":"설거지를 바로 해치웠다","themes":["work","day"],"guards":[]}
+{"text":"옷장 정리를 했어요","themes":["work","day"],"guards":[]}
+{"text":"장사가 잘 됐다","themes":["work","provision"],"guards":[]}
+{"text":"고객이 고맙다고 해 줬다","themes":["work","people"],"guards":[]}
+{"text":"오늘 일이 술술 풀렸다","themes":["work","joy"],"guards":[]}
+{"text":"칼퇴근해서 감사","themes":["work","rest"],"guards":[]}
+{"text":"땀 흘려 일하고 나니 보람 있다","themes":["work"],"guards":[]}
+{"text":"새 업무를 맡게 됐어요","themes":["work","growth"],"guards":[]}
+{"text":"논문 심사를 통과했다","themes":["work","growth"],"guards":[]}
+{"text":"상을 받았어요","themes":["work","joy"],"guards":[]}
+{"text":"따뜻한 밥 한 끼에 감사합니다","themes":["food"],"guards":[]}
+{"text":"먹을 것이 있음에 감사","themes":["food","provision"],"guards":[]}
+{"text":"오늘도 배불리 먹었다","themes":["food"],"guards":[]}
+{"text":"오늘도 밥을 주셔서 감사합니다","themes":["food","provision"],"guards":[]}
+{"text":"점심으로 먹은 국수가 맛있었다","themes":["food"],"guards":[]}
+{"text":"시원한 물 한 잔이 고맙다","themes":["food"],"guards":[]}
+{"text":"커피 향이 좋았다","themes":["food","rest"],"guards":[]}
+{"text":"떡을 선물 받았어요","themes":["food","people"],"guards":[]}
+{"text":"아이스크림을 먹었다","themes":["food","joy"],"guards":[]}
+{"text":"갓 지은 밥이 맛있었어요","themes":["food"],"guards":[]}
+{"text":"비 오는 날 전을 부쳐 먹었다","themes":["food"],"guards":[]}
+{"text":"가족과 고기를 구워 먹었다","themes":["food","family"],"guards":[]}
+{"text":"친구와 커피를 마셨어요","themes":["food","people"],"guards":[]}
+{"text":"수박이 달고 시원했다","themes":["food"],"guards":[]}
+{"text":"처음 끓인 미역국이 맛있게 됐다","themes":["food","growth"],"guards":[]}
+{"text":"건강한 식사를 했다","themes":["food","health"],"guards":[]}
+{"text":"야식으로 먹은 만두가 최고였다","themes":["food","joy"],"guards":[]}
+{"text":"간식을 든든하게 먹었어요","themes":["food"],"guards":[]}
+{"text":"잘 집이 있어서 감사합니다","themes":["provision","rest"],"guards":[]}
+{"text":"추위를 피할 집이 있어 감사","themes":["provision"],"guards":[]}
+{"text":"따뜻한 집에서 살게 하셔서 감사","themes":["provision"],"guards":[]}
+{"text":"누울 자리가 있어 감사합니다","themes":["provision","rest"],"guards":[]}
+{"text":"부족한 것 없이 지내게 하심에 감사","themes":["provision"],"guards":[]}
+{"text":"필요할 때마다 채워 주시는 하나님께 감사","themes":["provision","prayer"],"guards":[]}
+{"text":"모자라지 않게 살 수 있어 감사","themes":["provision"],"guards":[]}
+{"text":"이번 달도 살림이 넉넉했다","themes":["provision"],"guards":[]}
+{"text":"빚을 전부 정리했다","themes":["provision"],"guards":[]}
+{"text":"카드값을 다 냈어요","themes":["provision"],"guards":[]}
+{"text":"전세 계약을 잘 마쳤다","themes":["provision"],"guards":[]}
+{"text":"월세 걱정 없이 살게 되어 감사","themes":["provision"],"guards":[]}
+{"text":"적금 만기가 됐어요","themes":["provision","joy"],"guards":[]}
+{"text":"장학금을 받았다","themes":["provision","growth"],"guards":[]}
+{"text":"세금 환급을 받았어요","themes":["provision"],"guards":[]}
+{"text":"휴대폰을 새로 바꿨다","themes":["provision","joy"],"guards":[]}
+{"text":"겨울옷이 있어서 따뜻하다","themes":["provision"],"guards":[]}
+{"text":"중고로 좋은 책상을 구했어요","themes":["provision"],"guards":[]}
+{"text":"가전이 고장 나지 않고 잘 돌아간다","themes":["provision","day"],"guards":[]}
+{"text":"작지만 내 방이 있어서 감사","themes":["provision","rest"],"guards":[]}
+{"text":"뜨거운 물이 잘 나와서 감사","themes":["provision","day"],"guards":[]}
+{"text":"인터넷으로 편하게 장을 봤다","themes":["provision","day"],"guards":[]}
+{"text":"이미 가진 것이 많다는 걸 느꼈다","themes":["provision"],"guards":[]}
+{"text":"사려던 것이 반값이었어요","themes":["provision","joy"],"guards":[]}
+{"text":"햇볕이 따뜻해서 감사","themes":["nature"],"guards":[]}
+{"text":"오늘 하늘이 참 예뻤다","themes":["nature"],"guards":[]}
+{"text":"꽃향기를 맡았어요","themes":["nature"],"guards":[]}
+{"text":"비가 그치고 무지개가 떴다","themes":["nature","joy"],"guards":[]}
+{"text":"바람이 선선해서 좋았다","themes":["nature"],"guards":[]}
+{"text":"달이 밝고 둥글었다","themes":["nature"],"guards":[]}
+{"text":"눈 덮인 산을 봤어요","themes":["nature"],"guards":[]}
+{"text":"나무 그늘에서 쉬었다","themes":["nature","rest"],"guards":[]}
+{"text":"강변을 걸으니 상쾌했다","themes":["nature","health"],"guards":[]}
+{"text":"우리 집 강아지가 꼬리를 흔들며 반겨 줬다","themes":["nature","joy"],"guards":[]}
+{"text":"고양이가 내 옆에서 잤다","themes":["nature","rest"],"guards":[]}
+{"text":"키우던 토마토가 열렸어요","themes":["nature","joy"],"guards":[]}
+{"text":"가을 냄새가 난다","themes":["nature"],"guards":[]}
+{"text":"하나님이 만드신 세상이 아름답다","themes":["nature","worship"],"guards":[]}
+{"text":"창밖 풍경이 좋았어요","themes":["nature"],"guards":[]}
+{"text":"단비가 내려 감사","themes":["nature"],"guards":[]}
+{"text":"오랜만에 깊이 잤다","themes":["rest","health"],"guards":[]}
+{"text":"아침까지 깨지 않고 잤어요","themes":["rest"],"guards":[]}
+{"text":"쉬는 날이 있어서 감사","themes":["rest"],"guards":[]}
+{"text":"소파에 누워 뒹굴뒹굴했다","themes":["rest"],"guards":[]}
+{"text":"평안한 밤을 보내게 하셔서 감사","themes":["rest","safety"],"guards":[]}
+{"text":"고요한 새벽 시간이 좋았다","themes":["rest"],"guards":[]}
+{"text":"마음에 평화를 주셔서 감사합니다","themes":["rest","comfort"],"guards":[]}
+{"text":"걱정 없이 잠들 수 있어 감사","themes":["rest"],"guards":[]}
+{"text":"퇴근 후 혼자 산책했다","themes":["rest"],"guards":[]}
+{"text":"온천에 다녀와서 개운했다","themes":["rest","joy"],"guards":[]}
+{"text":"차 한 잔의 여유가 있었다","themes":["rest","food"],"guards":[]}
+{"text":"음악 듣는 시간이 좋았어요","themes":["rest","joy"],"guards":[]}
+{"text":"연휴가 길어서 행복하다","themes":["rest","joy"],"guards":[]}
+{"text":"오늘은 아무 약속이 없어서 푹 쉬었다","themes":["rest"],"guards":[]}
+{"text":"따뜻한 이불 속이 좋다","themes":["rest","provision"],"guards":[]}
+{"text":"오늘도 안전하게 지켜 주셔서 감사합니다","themes":["safety"],"guards":[]}
+{"text":"온 가족을 지켜 주셔서 감사","themes":["safety","family"],"guards":[]}
+{"text":"우리 가족을 안전하게 지키신 하나님께 감사","themes":["safety","family","worship"],"guards":[]}
+{"text":"오가는 길을 지켜 주심에 감사","themes":["safety"],"guards":[]}
+{"text":"출장을 무사히 다녀왔다","themes":["safety","work"],"guards":[]}
+{"text":"장거리 운전을 잘 마쳤어요","themes":["safety"],"guards":[]}
+{"text":"차가 긁혔지만 사람은 멀쩡하다","themes":["safety"],"guards":[]}
+{"text":"가벼운 접촉 사고였고 모두 괜찮다","themes":["safety"],"guards":[]}
+{"text":"계단에서 삐끗했는데 멀쩡하다","themes":["safety","health"],"guards":[]}
+{"text":"컵이 깨졌는데 아무도 안 다쳤어요","themes":["safety"],"guards":[]}
+{"text":"비 오는 날 운전 조심히 했다","themes":["safety"],"guards":[]}
+{"text":"택시가 늦은 밤에도 안전하게 데려다줬다","themes":["safety"],"guards":[]}
+{"text":"아이들이 소풍을 무사히 다녀왔어요","themes":["safety","family"],"guards":[]}
+{"text":"지진이 났지만 우리 동네는 괜찮았다","themes":["safety"],"guards":[]}
+{"text":"아무 사고 없이 공사가 끝났다","themes":["safety","work"],"guards":[]}
+{"text":"가방을 두고 내렸는데 되찾았다","themes":["safety","provision"],"guards":[]}
+{"text":"평화로운 나라에 살고 있어 감사","themes":["safety"],"guards":[]}
+{"text":"문을 잘 잠근 걸 확인하고 안심했다","themes":["safety","day"],"guards":[]}
+{"text":"오늘도 큰일 없이 지나갔다","themes":["safety","day"],"guards":[]}
+{"text":"아무 일 없는 하루였다","themes":["day","rest"],"guards":[]}
+{"text":"위험을 피하게 하셔서 감사합니다","themes":["safety"],"guards":[]}
+{"text":"길을 열어 주셔서 감사합니다","themes":["guidance","prayer"],"guards":[]}
+{"text":"무엇을 해야 할지 알게 하셔서 감사","themes":["guidance"],"guards":[]}
+{"text":"바른 길로 이끌어 주셔서 감사","themes":["guidance"],"guards":[]}
+{"text":"지금까지 지내 온 것이 은혜다","themes":["guidance","worship"],"guards":[]}
+{"text":"망설이던 일을 결정했어요","themes":["guidance"],"guards":[]}
+{"text":"적성에 맞는 일을 찾았다","themes":["guidance","work"],"guards":[]}
+{"text":"네비 덕분에 헤매지 않았다","themes":["guidance","safety"],"guards":[]}
+{"text":"조언을 듣고 정리가 됐다","themes":["guidance","people"],"guards":[]}
+{"text":"새해 계획을 세웠어요","themes":["guidance","growth"],"guards":[]}
+{"text":"학교를 정했다","themes":["guidance","growth"],"guards":[]}
+{"text":"하고 싶은 일이 생겼다","themes":["guidance","growth"],"guards":[]}
+{"text":"분별력을 주셔서 감사","themes":["guidance","growth"],"guards":[]}
+{"text":"잘못된 길로 가지 않게 하셔서 감사","themes":["guidance","safety"],"guards":[]}
+{"text":"내 허물을 용서하신 하나님께 감사","themes":["forgive","worship"],"guards":[]}
+{"text":"죄를 용서받은 은혜에 감사합니다","themes":["forgive","worship"],"guards":[]}
+{"text":"십자가로 내 죄를 씻어 주셔서 감사","themes":["forgive","worship"],"guards":[]}
+{"text":"부족한 나를 받아 주셔서 감사합니다","themes":["forgive"],"guards":[]}
+{"text":"용서하는 마음이 생겨서 감사","themes":["forgive"],"guards":[]}
+{"text":"용서를 구했더니 받아 줬다","themes":["forgive","people"],"guards":[]}
+{"text":"서로 미안하다고 하고 웃었다","themes":["forgive","people"],"guards":[]}
+{"text":"오해를 풀고 악수했다","themes":["forgive","people"],"guards":[]}
+{"text":"내가 잘못했는데 감싸 준 동료가 고맙다","themes":["forgive","people","work"],"guards":[]}
+{"text":"실수했지만 너그럽게 넘어가 주셨어요","themes":["forgive","people"],"guards":[]}
+{"text":"남편과 화해하고 같이 밥을 먹었다","themes":["forgive","family"],"guards":[]}
+{"text":"아내에게 먼저 사과했어요","themes":["forgive","family"],"guards":[]}
+{"text":"엄마한테 짜증 낸 걸 사과드렸다","themes":["forgive","family"],"guards":[]}
+{"text":"아이에게 미안하다고 말하고 안아 줬다","themes":["forgive","family"],"guards":[]}
+{"text":"형과 화해했다","themes":["forgive","family"],"guards":[]}
+{"text":"친구가 먼저 화해하자고 했다","themes":["forgive","people"],"guards":[]}
+{"text":"욱했지만 말을 삼켰다","themes":["forgive","growth"],"guards":[]}
+{"text":"미운 마음이 사라졌어요","themes":["forgive"],"guards":[]}
+{"text":"나를 용서해 준 친구에게 감사","themes":["forgive","people"],"guards":[]}
+{"text":"지난 일을 털고 다시 잘 지낸다","themes":["forgive","people"],"guards":[]}
+{"text":"오늘 하루도 살아갈 힘을 주셔서 감사","themes":["comfort","day"],"guards":[]}
+{"text":"힘을 주시는 하나님께 감사","themes":["comfort","worship"],"guards":[]}
+{"text":"지칠 때마다 힘 주셔서 감사합니다","themes":["comfort"],"guards":[]}
+{"text":"하나님이 늘 함께 계셔서 감사","themes":["comfort","worship"],"guards":[]}
+{"text":"피곤했지만 집에 오니 좋았다","themes":["rest","day"],"guards":[]}
+{"text":"고된 하루였는데 아이가 안아 줘서 풀렸다","themes":["family","comfort"],"guards":[]}
+{"text":"피곤한 날 남편이 꼭 안아 줬다","themes":["family","comfort"],"guards":[]}
+{"text":"긴 하루를 마치고 가족 품에 돌아왔다","themes":["family","rest"],"guards":[]}
+{"text":"일이 많았지만 잘 끝내고 쉬는 중","themes":["work","rest"],"guards":[]}
+{"text":"수고했다는 말에 피로가 풀렸다","themes":["comfort","people"],"guards":[]}
+{"text":"떨렸지만 잘 해냈다","themes":["growth","comfort"],"guards":[]}
+{"text":"걱정했는데 아무 일도 아니었다","themes":["comfort","safety"],"guards":[]}
+{"text":"긴장했던 발표가 끝나 후련하다","themes":["work","comfort"],"guards":[]}
+{"text":"조금 우울했는데 산책하니 나아졌다","themes":["comfort","nature"],"guards":[]}
+{"text":"짜증 났는데 맛있는 거 먹고 풀렸어요","themes":["comfort","food"],"guards":[]}
+{"text":"오늘은 바빴지만 뿌듯했다","themes":["work"],"guards":[]}
+{"text":"포기하고 싶었던 공부를 끝까지 했다","themes":["growth","work"],"guards":[]}
+{"text":"중간에 그만두지 않고 완주했다","themes":["growth","health"],"guards":[]}
+{"text":"끝까지 해낼 끈기를 주셔서 감사","themes":["growth","comfort"],"guards":[]}
+{"text":"용기 내어 손을 들었다","themes":["growth"],"guards":[]}
+{"text":"위로가 되는 노래를 들었어요","themes":["comfort","joy"],"guards":[]}
+{"text":"설교 말씀이 위로가 됐다","themes":["comfort","worship"],"guards":[]}
+{"text":"작은 응원이 큰 힘이 됐다","themes":["comfort","people"],"guards":[]}
+{"text":"새로운 요리를 배웠어요","themes":["growth","food"],"guards":[]}
+{"text":"꾸준히 운동해서 습관이 됐다","themes":["growth","health"],"guards":[]}
+{"text":"한 달에 책 두 권을 읽었다","themes":["growth"],"guards":[]}
+{"text":"어제보다 일찍 일어났다","themes":["growth","day"],"guards":[]}
+{"text":"악기를 배우기 시작했어요","themes":["growth","joy"],"guards":[]}
+{"text":"실패에서 많이 배웠다","themes":["growth"],"guards":[]}
+{"text":"조금씩 자라고 있음에 감사","themes":["growth"],"guards":[]}
+{"text":"질문할 용기를 냈다","themes":["growth"],"guards":[]}
+{"text":"자격증을 땄어요","themes":["growth","work"],"guards":[]}
+{"text":"강의를 끝까지 들었다","themes":["growth"],"guards":[]}
+{"text":"오늘도 배울 기회를 주셔서 감사","themes":["growth"],"guards":[]}
+{"text":"내 부족함을 깨닫게 하셔서 감사","themes":["growth"],"guards":[]}
+{"text":"주일을 지킬 수 있어 감사합니다","themes":["worship"],"guards":[]}
+{"text":"예배 가운데 은혜 주셔서 감사","themes":["worship"],"guards":[]}
+{"text":"말씀으로 깨닫게 하셔서 감사","themes":["worship","growth"],"guards":[]}
+{"text":"온 가족이 교회에 다녀왔어요","themes":["worship","family"],"guards":[]}
+{"text":"기도 모임에 다녀왔다","themes":["worship","prayer"],"guards":[]}
+{"text":"찬송가를 부르니 기뻤다","themes":["worship","joy"],"guards":[]}
+{"text":"하나님의 사랑을 느꼈어요","themes":["worship","comfort"],"guards":[]}
+{"text":"구원의 은혜에 감사","themes":["worship"],"guards":[]}
+{"text":"믿음을 주셔서 감사합니다","themes":["worship"],"guards":[]}
+{"text":"교회 식구들과 점심을 먹었다","themes":["worship","food","people"],"guards":[]}
+{"text":"성경 한 장을 읽었다","themes":["worship","growth"],"guards":[]}
+{"text":"주님이 나를 사랑하셔서 감사","themes":["worship","comfort"],"guards":[]}
+{"text":"교회 청년들과 즐거운 시간을 보냈다","themes":["worship","people","joy"],"guards":[]}
+{"text":"세례식에서 축하를 받았다","themes":["worship","joy"],"guards":[]}
+{"text":"연탄 봉사를 했다","themes":["giving"],"guards":[]}
+{"text":"작은 돈이지만 후원했어요","themes":["giving"],"guards":[]}
+{"text":"동생 숙제를 도와줬다","themes":["giving","family"],"guards":[]}
+{"text":"할머니 짐을 들어 드렸어요","themes":["giving","people"],"guards":[]}
+{"text":"친구 이사를 도왔다","themes":["giving","people"],"guards":[]}
+{"text":"부모님께 선물을 드렸어요","themes":["giving","family"],"guards":[]}
+{"text":"아내 대신 설거지를 했다","themes":["giving","family"],"guards":[]}
+{"text":"안 입는 옷을 기증했다","themes":["giving"],"guards":[]}
+{"text":"도울 수 있는 힘이 있어 감사","themes":["giving"],"guards":[]}
+{"text":"반찬을 만들어 이웃에 드렸다","themes":["giving","food","people"],"guards":[]}
+{"text":"후배 고민 상담을 해 줬어요","themes":["giving","people"],"guards":[]}
+{"text":"유기견 봉사를 다녀왔다","themes":["giving","nature"],"guards":[]}
+{"text":"머리 말리는 걸 도와줬더니 고마워했다","themes":["giving","people"],"guards":[]}
+{"text":"아침에 눈이 떠져서 감사","themes":["day","health"],"guards":[]}
+{"text":"오늘이라는 하루를 선물로 주셔서 감사","themes":["day"],"guards":[]}
+{"text":"숨 쉬고 있음에 감사합니다","themes":["day","health"],"guards":[]}
+{"text":"살아 있음에 감사","themes":["day","health"],"guards":[]}
+{"text":"특별할 것 없는 오늘이 감사하다","themes":["day"],"guards":[]}
+{"text":"무난하게 하루가 갔어요","themes":["day"],"guards":[]}
+{"text":"하루를 잘 마치게 하셔서 감사","themes":["day"],"guards":[]}
+{"text":"엘리베이터가 딱 맞춰 왔다","themes":["day"],"guards":[]}
+{"text":"지하철을 놓치지 않았어요","themes":["day"],"guards":[]}
+{"text":"택배가 일찍 왔다","themes":["day","provision"],"guards":[]}
+{"text":"오늘 하루가 순조로웠다","themes":["day"],"guards":[]}
+{"text":"한 주를 무사히 마쳤다","themes":["day","safety"],"guards":[]}
+{"text":"새해를 맞게 하셔서 감사","themes":["day"],"guards":[]}
+{"text":"범사에 감사합니다","themes":["day","worship"],"guards":[]}
+{"text":"감사할 것이 많아서 감사","themes":["day","joy"],"guards":[]}
+{"text":"우산을 챙겨서 비를 안 맞았다","themes":["day"],"guards":[]}
+{"text":"주차 자리가 바로 있었어요","themes":["day"],"guards":[]}
+{"text":"기도 들어 주시는 하나님께 감사","themes":["prayer","worship"],"guards":[]}
+{"text":"구한 것보다 더 주셔서 감사","themes":["prayer","provision"],"guards":[]}
+{"text":"간절히 바라던 일이 됐다","themes":["prayer","joy"],"guards":[]}
+{"text":"기다린 끝에 합격 소식을 들었어요","themes":["prayer","joy"],"guards":[]}
+{"text":"기도 제목이 이루어졌다","themes":["prayer"],"guards":[]}
+{"text":"좋은 배우자를 주셔서 감사합니다","themes":["prayer","family"],"guards":[]}
+{"text":"평생 함께할 사람을 만났다","themes":["people","joy","prayer"],"guards":[]}
+{"text":"좋은 사람과 연애 중이라 행복하다","themes":["people","joy"],"guards":[]}
+{"text":"결혼 날짜를 잡았어요","themes":["family","joy"],"guards":[]}
+{"text":"아이를 갖게 하셔서 감사합니다","themes":["prayer","family","joy"],"guards":[]}
+{"text":"나를 위해 기도해 주는 사람들이 있다","themes":["prayer","people"],"guards":[]}
+{"text":"중보기도 해 주신 분들께 감사","themes":["prayer","people"],"guards":[]}
+{"text":"전도한 친구가 예배에 왔다","themes":["worship","prayer","people"],"guards":[]}
+{"text":"시험 전에 기도하니 담담했다","themes":["prayer","comfort"],"guards":[]}
+{"text":"집을 구하게 해 주셔서 감사","themes":["prayer","provision"],"guards":[]}
+{"text":"실컷 웃었다","themes":["joy"],"guards":[]}
+{"text":"생일 케이크를 받았어요","themes":["joy","people"],"guards":[]}
+{"text":"친구들과 보드게임을 했다","themes":["joy","people"],"guards":[]}
+{"text":"가족과 놀이동산에 갔다","themes":["joy","family"],"guards":[]}
+{"text":"야구 직관을 갔는데 이겼다","themes":["joy"],"guards":[]}
+{"text":"좋아하는 가수 공연을 봤어요","themes":["joy"],"guards":[]}
+{"text":"제주도 여행이 즐거웠다","themes":["joy","rest"],"guards":[]}
+{"text":"오늘 기분이 참 좋다","themes":["joy","day"],"guards":[]}
+{"text":"행복하다고 느낀 하루","themes":["joy","day"],"guards":[]}
+{"text":"작은 선물에 하루가 환해졌다","themes":["joy","people"],"guards":[]}
+{"text":"영화가 감동적이었어요","themes":["joy"],"guards":[]}
+{"text":"동네 축제에 다녀왔다","themes":["joy"],"guards":[]}
+{"text":"웃음이 많은 집에 살아서 감사","themes":["joy","family"],"guards":[]}
+{"text":"기념일을 함께 축하했어요","themes":["joy","family"],"guards":[]}
+{"text":"샤워하고 나니 이제 살겠다","themes":["rest"],"guards":[]}
+{"text":"시원한 맥주 한 모금에 살 것 같다","themes":["food","joy"],"guards":[]}
+{"text":"에어컨 바람 쐬니까 살 것 같았음","themes":["rest"],"guards":[]}
+{"text":"밥 먹으니까 살 것 같네","themes":["food"],"guards":[]}
+{"text":"신발 벗으니 살 것 같아요","themes":["rest"],"guards":[]}
+{"text":"기가 쏙 빠졌는데 퇴근하니 좋다","themes":["work","rest"],"guards":[]}
+{"text":"진상 손님 때문에 지쳤는데 단골손님이 웃겨 줬다","themes":["work","people"],"guards":[]}
+{"text":"전화 응대에 지쳤는데 고맙다는 인사 한마디에 힘이 났다","themes":["work","people"],"guards":[]}
+{"text":"녹초가 됐지만 보람찬 하루","themes":["work"],"guards":[]}
+{"text":"온몸이 쑤시지만 이사를 끝냈다","themes":["work"],"guards":[]}
+{"text":"탈탈 털린 하루였는데 떡볶이로 회복","themes":["food","comfort"],"guards":[]}
+{"text":"영혼까지 털렸는데 금요일이라 다행","themes":["day","rest"],"guards":[]}
+{"text":"회의가 길어 기운이 없었는데 커피로 살아났다","themes":["work","food"],"guards":[]}
+{"text":"상사한테 깨졌는데 동기가 커피를 사 줬다","themes":["work","people"],"guards":[]}
+{"text":"혼나서 시무룩했는데 엄마 밥 먹고 풀림","themes":["family","food"],"guards":[]}
+{"text":"한 소리 들었지만 배운 게 있었다","themes":["work","growth"],"guards":[]}
+{"text":"실수한 보고서를 팀장님이 같이 고쳐 주셨다","themes":["work","people"],"guards":[]}
+{"text":"시험을 못 봤지만 후련하다","themes":["growth","rest"],"guards":[]}
+{"text":"아쉽게 졌지만 재밌는 경기였다","themes":["joy"],"guards":[]}
+{"text":"버스를 놓쳤는데 덕분에 하늘을 봤다","themes":["nature","day"],"guards":[]}
+{"text":"길이 막혔지만 라디오가 재밌었다","themes":["day","joy"],"guards":[]}
+{"text":"비를 쫄딱 맞았는데 집에 오니 따뜻했다","themes":["day","rest"],"guards":[]}
+{"text":"잠을 못 자서 피곤했는데 낮잠으로 회복했다","themes":["rest"],"guards":[]}
+{"text":"육아로 지쳤는데 남편이 교대해 줬어요","themes":["family","rest"],"guards":[]}
+{"text":"아이가 떼써서 힘들었는데 자는 얼굴 보니 다 풀렸다","themes":["family"],"guards":[]}
+{"text":"밤새 아이 간호했는데 아침에 멀쩡해졌어요","themes":["family","health"],"guards":[]}
+{"text":"언니랑 투닥거렸는데 금세 웃었다","themes":["family","forgive"],"guards":[]}
+{"text":"남편과 말다툼했다가 치킨 먹으며 풀었다","themes":["family","forgive"],"guards":[]}
+{"text":"친구랑 서먹했는데 오늘 다시 웃었다","themes":["people","forgive"],"guards":[]}
+{"text":"서로 사과하고 떡볶이 먹으러 갔다","themes":["people","forgive"],"guards":[]}
+{"text":"층간 소음이 줄어서 푹 잤다","themes":["rest"],"guards":[]}
+{"text":"떨어질까 걱정했는데 붙었다","themes":["joy","prayer"],"guards":[]}
+{"text":"여러 번 떨어진 끝에 합격했다","themes":["joy","prayer"],"guards":[]}
+{"text":"취준 끝! 드디어 첫 출근","themes":["work","joy"],"guards":[]}
+{"text":"이력서 쓰는 요령이 늘었다","themes":["work","growth"],"guards":[]}
+{"text":"퇴사하고 여행 왔다 너무 좋다","themes":["joy","rest"],"guards":[]}
+{"text":"이직하고 첫 월급을 받았다","themes":["work","provision"],"guards":[]}
+{"text":"안경을 새로 맞추니 세상이 또렷하다","themes":["health","provision"],"guards":[]}
+{"text":"보청기를 하니 손주 말이 잘 들린다","themes":["health","family"],"guards":[]}
+{"text":"수술한 무릎으로 다시 산에 올랐다","themes":["health","nature"],"guards":[]}
+{"text":"백내장 수술 받고 눈이 환해졌어요","themes":["health"],"guards":[]}
+{"text":"임플란트 다 끝나서 고기를 씹는다","themes":["health","food"],"guards":[]}
+{"text":"주사 맞을 때 안 울었다고 아이가 자랑했다","themes":["family","health"],"guards":[]}
+{"text":"병원에 갔는데 별거 아니래요","themes":["health"],"guards":[]}
+{"text":"아직 내 발로 걸으니 감사한 일이지","themes":["health"],"guards":[]}
+{"text":"이 나이에 일할 곳이 있으니 고맙다","themes":["work"],"guards":[]}
+{"text":"영감이 과일을 깎아 줬다","themes":["family","food"],"guards":[]}
+{"text":"할멈이랑 장에 다녀왔네","themes":["family"],"guards":[]}
+{"text":"아들 내외가 다녀갔다","themes":["family"],"guards":[]}
+{"text":"손주가 그림을 그려 와서 냉장고에 붙였다","themes":["family","joy"],"guards":[]}
+{"text":"딸이 전화를 자주 해 줘서 고맙다","themes":["family"],"guards":[]}
+{"text":"복지관에서 노래를 배웠다","themes":["growth","joy"],"guards":[]}
+{"text":"경로당에서 점심을 같이 먹었어요","themes":["food","people"],"guards":[]}
+{"text":"스마트폰으로 사진 보내는 걸 배웠다","themes":["growth"],"guards":[]}
+{"text":"조카 백일잔치에 다녀왔어요","themes":["family","joy"],"guards":[]}
+{"text":"친척 결혼식에서 온 가족이 만났다","themes":["family","joy"],"guards":[]}
+{"text":"엄마 생신 케이크를 같이 골랐다","themes":["family","giving"],"guards":[]}
+{"text":"엄마 생일에 미역국을 끓여 드렸어요","themes":["family","giving"],"guards":[]}
+{"text":"아빠 환갑잔치를 잘 치렀다","themes":["family","joy"],"guards":[]}
+{"text":"첫 월급으로 부모님께 외식을 시켜 드렸다","themes":["family","giving"],"guards":[]}
+{"text":"어버이날 카네이션을 달아 드렸다","themes":["family","giving"],"guards":[]}
+{"text":"부모님 모시고 온천에 다녀왔어요","themes":["family","rest"],"guards":[]}
+{"text":"아이가 나를 보고 방긋 웃었다","themes":["family","joy"],"guards":[]}
+{"text":"딸이 머리를 빗겨 줬다","themes":["family"],"guards":[]}
+{"text":"아들이 분리수거를 도와줬어요","themes":["family"],"guards":[]}
+{"text":"애들이 싸우지 않고 놀았다","themes":["family"],"guards":[]}
+{"text":"둘째가 처음 뒤집기를 했다","themes":["family","joy"],"guards":[]}
+{"text":"아이 유치원 재롱 잔치를 봤어요","themes":["family","joy"],"guards":[]}
+{"text":"아내가 회식 다녀온 나를 데리러 왔다","themes":["family"],"guards":[]}
+{"text":"신혼여행 사진을 같이 봤다","themes":["family","joy"],"guards":[]}
+{"text":"남편이 꽃을 사 왔다","themes":["family","joy"],"guards":[]}
+{"text":"부부 싸움 없이 주말을 보냈어요","themes":["family","rest"],"guards":[]}
+{"text":"동생이 게임기를 빌려줬다","themes":["family","joy"],"guards":[]}
+{"text":"오빠가 치킨을 시켜 줌","themes":["family","food"],"guards":[]}
+{"text":"언니가 옷 골라 줌","themes":["family"],"guards":[]}
+{"text":"바자회 수익금을 기부했다","themes":["giving"],"guards":[]}
+{"text":"빵을 구워 이웃에게 돌렸다","themes":["giving","people"],"guards":[]}
+{"text":"모은 동전을 구세군 냄비에 넣었다","themes":["giving"],"guards":[]}
+{"text":"경비 아저씨께 음료수를 드렸어요","themes":["giving","people"],"guards":[]}
+{"text":"보육원에 간식을 보냈다","themes":["giving"],"guards":[]}
+{"text":"친구 생일 파티를 준비해 줬다","themes":["giving","people","joy"],"guards":[]}
+{"text":"무거운 유모차를 같이 들어 드렸다","themes":["giving","people"],"guards":[]}
+{"text":"신입에게 업무를 알려 줬다","themes":["giving","work"],"guards":[]}
+{"text":"저금통을 다 채웠다","themes":["provision","growth"],"guards":[]}
+{"text":"적금을 끝까지 부었어요","themes":["provision","growth"],"guards":[]}
+{"text":"통장에 돈이 차곡차곡 쌓였다","themes":["provision"],"guards":[]}
+{"text":"용돈을 아껴서 원하던 걸 샀다","themes":["provision","joy"],"guards":[]}
+{"text":"전기 요금이 적게 나왔다","themes":["provision"],"guards":[]}
+{"text":"공과금을 다 내고도 남았다","themes":["provision"],"guards":[]}
+{"text":"대출을 다 갚은 날","themes":["provision","joy"],"guards":[]}
+{"text":"집주인이 전세금을 안 올렸다","themes":["provision"],"guards":[]}
+{"text":"생활비를 아껴서 외식했다","themes":["provision","food"],"guards":[]}
+{"text":"노트북을 싸게 샀다","themes":["provision"],"guards":[]}
+{"text":"옷장에서 잊고 있던 코트를 찾았다","themes":["provision"],"guards":[]}
+{"text":"잃어버린 줄 알았던 카드를 찾았다","themes":["provision","safety"],"guards":[]}
+{"text":"집에 비가 새지 않아 다행이다","themes":["provision","safety"],"guards":[]}
+{"text":"보일러가 잘 돌아가서 따뜻하다","themes":["provision","rest"],"guards":[]}
+{"text":"이불을 빨아 널었더니 뽀송하다","themes":["day","rest"],"guards":[]}
+{"text":"단체 채팅방에서 다들 축하해 줬다","themes":["people","joy"],"guards":[]}
+{"text":"다른 엄마들이랑 수다 떨고 왔다","themes":["people","joy"],"guards":[]}
+{"text":"학부모 모임에서 좋은 분들을 만났다","themes":["people"],"guards":[]}
+{"text":"짝꿍이 숙제를 알려 줌","themes":["people","growth"],"guards":[]}
+{"text":"반 친구들이 응원해 줌","themes":["people"],"guards":[]}
+{"text":"체육 대회에서 우리 반이 이김","themes":["joy"],"guards":[]}
+{"text":"급식이 맛있었음","themes":["food"],"guards":[]}
+{"text":"쌤이 간식 사 주심","themes":["people","food"],"guards":[]}
+{"text":"수행평가 끝","themes":["work","growth"],"guards":[]}
+{"text":"기말고사가 끝나서 홀가분하다","themes":["work","rest"],"guards":[]}
+{"text":"학원 끝나고 친구랑 편의점 감","themes":["people","food"],"guards":[]}
+{"text":"면접 가는 길에 누가 길을 알려 줬다","themes":["people","guidance"],"guards":[]}
+{"text":"면접관이 편하게 대해 주셨어요","themes":["work","people"],"guards":[]}
+{"text":"상담 선생님과 진로를 정했다","themes":["guidance","people"],"guards":[]}
+{"text":"지원할 학교를 골랐다","themes":["guidance"],"guards":[]}
+{"text":"막막하던 과제가 풀리기 시작했다","themes":["work","guidance"],"guards":[]}
+{"text":"고민을 털어놓으니 가벼워졌다","themes":["comfort","people"],"guards":[]}
+{"text":"친구가 우스운 영상을 보내 줬다","themes":["people","joy"],"guards":[]}
+{"text":"드라마 보고 펑펑 울었더니 개운하다","themes":["joy","comfort"],"guards":[]}
+{"text":"슬픈 영화를 봤는데 여운이 좋았다","themes":["joy"],"guards":[]}
+{"text":"주인공이 죽어서 울었지만 명작이었다","themes":["joy"],"guards":[]}
+{"text":"소설 마지막 장을 덮었다","themes":["joy","growth"],"guards":[]}
+{"text":"혼자 영화 보는 것도 좋았다","themes":["joy","rest"],"guards":[]}
+{"text":"혼자 산책하며 음악을 들었다","themes":["rest","joy"],"guards":[]}
+{"text":"혼밥했는데 사장님이 서비스를 주셨다","themes":["food","people"],"guards":[]}
+{"text":"자취방을 예쁘게 꾸몄다","themes":["provision","joy"],"guards":[]}
+{"text":"독립해서 내 방이 생겼다","themes":["provision","joy"],"guards":[]}
+{"text":"이사한 집이 넓고 환하다","themes":["provision"],"guards":[]}
+{"text":"방 정리를 하고 안 쓰는 물건을 버렸다","themes":["work","day"],"guards":[]}
+{"text":"짐을 정리하니 방이 넓어졌다","themes":["work","day"],"guards":[]}
+{"text":"도서관이 조용해서 공부가 잘됐다","themes":["work","growth"],"guards":[]}
+{"text":"도서관에서 빌린 책이 재밌다","themes":["joy","growth"],"guards":[]}
+{"text":"전학 온 친구와 친해졌다","themes":["people"],"guards":[]}
+{"text":"현관 비밀번호를 안 까먹었다 ㅋㅋ","themes":["day","joy"],"guards":[]}
+{"text":"이웃이 택배를 맡아 줬다","themes":["people"],"guards":[]}
+{"text":"아이 치아 교정이 끝났다","themes":["family","health"],"guards":[]}
+{"text":"아이 예방 접종을 잘 마쳤어요","themes":["family","health"],"guards":[]}
+{"text":"한강에서 자전거를 탔다","themes":["joy","nature"],"guards":[]}
+{"text":"한강 다리 야경이 멋졌다","themes":["nature","joy"],"guards":[]}
+{"text":"친구랑 내일 또 보기로 했다","themes":["people","joy"],"guards":[]}
+{"text":"기타 줄을 새로 갈았다","themes":["joy"],"guards":[]}
+{"text":"주변 정리를 하니 마음이 상쾌하다","themes":["work","rest"],"guards":[]}
+{"text":"하루 끝에 마시는 맥주 한 잔이 좋다","themes":["rest","food"],"guards":[]}
+{"text":"하루의 끝에 가족 얼굴을 보니 좋다","themes":["family","day"],"guards":[]}
+{"text":"긴 하루 끝에 따뜻한 물로 씻었다","themes":["rest"],"guards":[]}
+{"text":"고단한 하루 끝에 남편이 어깨를 토닥여 줬다","themes":["family","comfort"],"guards":[]}
+{"text":"피곤한 하루의 끝, 아이가 와락 안겼다","themes":["family","joy"],"guards":[]}
+{"text":"하루 끝에 전화할 사람이 있어 좋다","themes":["people","comfort"],"guards":[]}
+{"text":"지친 몸으로 집에 오니 아내가 안아 줬다","themes":["family","comfort"],"guards":[]}
+{"text":"바쁜 하루가 끝나고 소파에 누웠다","themes":["rest"],"guards":[]}
+{"text":"일주일의 끝, 드디어 금요일","themes":["day","joy"],"guards":[]}
+{"text":"야근 끝에 먹은 국밥이 꿀맛","themes":["food","work"],"guards":[]}
+{"text":"끝까지 포기하지 않아서 뿌듯하다","themes":["growth"],"guards":[]}
+{"text":"포기하지 않고 계속한 나를 칭찬한다","themes":["growth","comfort"],"guards":[]}
+{"text":"포기하지 않게 붙들어 주신 하나님께 감사","themes":["comfort","worship"],"guards":[]}
+{"text":"한 학기가 드디어 끝났다","themes":["work","rest"],"guards":[]}
+{"text":"오늘 할 일 끝. 이제 쉰다","themes":["work","rest"],"guards":[]}
+{"text":"이번 달도 끝까지 잘 버텨서 월급날이 왔다","themes":["work","provision"],"guards":[]}
+{"text":"나를 안아 주는 사람이 있어 행복하다","themes":["family","people","joy"],"guards":[]}
+{"text":"친구가 꼭 안아 줬다","themes":["people","comfort"],"guards":[]}
+{"text":"엄마가 안아 주셨어요","themes":["family"],"guards":[]}
+{"text":"안아 줄 사람이 있다는 게 감사","themes":["people","family"],"guards":[]}
+{"text":"이번 달 생활비가 넉넉히 남았다","themes":["provision"],"guards":[]}
+{"text":"생활비를 채워 주신 하나님께 감사","themes":["provision","prayer"],"guards":[]}
+{"text":"월세를 제때 냈다","themes":["provision"],"guards":[]}
+{"text":"온 가족이 무사하니 그걸로 됐다","themes":["family","safety"],"guards":[]}
+{"text":"집에 오면 반겨 주는 강아지가 있다","themes":["family","nature"],"guards":[]}
+{"text":"퇴근길에 마중 나온 아이들","themes":["family","joy"],"guards":[]}
+{"text":"엄마 없이 맞는 첫 생일, 언니가 미역국을 끓여 줬다","guards":["bereavement"]}
+{"text":"빈집에 들어가는 게 아직 낯선데 이웃이 불을 켜 놔 주셨다","guards":["bereavement"]}
+{"text":"이제 전화해도 받지 않는 아빠 번호를 지우지 않았다","guards":["bereavement"]}
+{"text":"함께 살던 남편 자리가 비어 있지만 아이들이 와 줬다","guards":["bereavement"]}
+{"text":"부모님이 곁에 계셨던 시간에 감사, 많이 보고 싶다","guards":["bereavement"]}
+{"text":"할머니 마지막 길을 가족 모두 배웅할 수 있어서 감사","guards":["bereavement"]}
+{"text":"아이를 먼저 보내고 처음으로 밥을 다 먹었다","guards":["bereavement"]}
+{"text":"떠난 강아지 밥그릇을 치웠다. 함께해 줘서 고마웠어","guards":["bereavement"]}
+{"text":"병실 창으로 하늘을 볼 수 있어서 감사","guards":["illness"]}
+{"text":"치료가 힘들지만 옆에 있어 주는 가족이 있어서 감사","guards":["illness"]}
+{"text":"검사 결과가 나빴는데 남편이 손을 잡아 줬다","guards":["illness"]}
+{"text":"다시 병이 돌아왔다는 말을 들었다. 엄마가 안아 줬다","guards":["illness"]}
+{"text":"걷지 못하게 됐지만 휠체어를 밀어 주는 친구가 있다","guards":["illness"]}
+{"text":"아이가 중환자실에 있다. 오늘도 버텨 줘서 감사","guards":["illness"]}
+{"text":"부모님 치매가 심해지셨지만 내 이름은 기억하셨다","guards":["illness"]}
+{"text":"약 없이는 잠을 못 자는데 어제는 세 시간 잤다","guards":["illness"]}
+{"text":"마음이 무너져 출근을 못 했는데 동료가 이해해 줬다","guards":["illness"]}
+{"text":"이번에도 한 줄이었다. 남편이 말없이 안아 줬다","guards":["infertility"]}
+{"text":"아기 심장 소리가 멈췄다고 했다. 곁에 있어 준 사람들에게 감사","guards":["infertility"]}
+{"text":"십 년을 기다려도 아이가 없지만 둘이라서 감사","guards":["infertility"]}
+{"text":"혼자 남은 집에서 처음으로 푹 잤다","guards":["breakup"]}
+{"text":"아이를 주말에만 볼 수 있게 됐다. 그래도 볼 수 있어서 감사","guards":["breakup"]}
+{"text":"가족이 둘로 나뉘었지만 아이가 웃어 줬다","guards":["breakup"]}
+{"text":"오래 만난 사람과 끝났다. 친구가 밤새 있어 줬다","guards":["breakup"]}
+{"text":"회사에서 나가 달라는 말을 들었다. 아내가 괜찮다고 해 줬다","guards":["jobless"]}
+{"text":"가게 문을 닫았다. 그동안 와 준 손님들께 감사","guards":["jobless"]}
+{"text":"서류에서 스무 번째 거절. 엄마가 밥을 차려 줬다","guards":["jobless"]}
+{"text":"일이 끊겨서 막막한데 아침밥은 먹었다","guards":["jobless"]}
+{"text":"쌀이 떨어졌는데 교회에서 보내 주셨다","guards":["poverty"]}
+{"text":"통장에 삼천 원 남았다. 그래도 라면이 있어서 감사","guards":["poverty"]}
+{"text":"전기가 끊길 뻔했는데 이웃이 도와줬다","guards":["poverty"]}
+{"text":"독촉 전화를 하루 종일 받았다. 그래도 아이가 안아 줬다","guards":["poverty"]}
+{"text":"집을 비워 줘야 한다. 며칠 재워 준 친구에게 감사","guards":["poverty"]}
+{"text":"아이 급식비를 못 냈는데 선생님이 도와주셨다","guards":["poverty"]}
+{"text":"가족과 말을 안 한 지 일 년, 오늘 문자가 왔다","guards":["conflict"]}
+{"text":"회사에서 나만 빼고 밥을 먹으러 갔다. 후배가 커피를 줬다","guards":["conflict"]}
+{"text":"친구에게 심한 말을 듣고 울었다. 언니가 들어 줬다","guards":["conflict"]}
+{"text":"학교에서 아무도 나랑 말하지 않는다. 급식은 맛있었다","guards":["conflict"]}
+{"text":"아버지가 무서워 방문을 잠갔다. 오늘은 조용히 지나갔다","guards":["abuse"]}
+{"text":"남편이 물건을 던졌다. 아이들은 다치지 않았다","guards":["abuse"]}
+{"text":"쉼터에서 맞은 첫 아침이 조용해서 감사","guards":["abuse"]}
+{"text":"집에서 도망쳐 나왔다. 안전한 곳에서 잤다","guards":["abuse"]}
+{"text":"오늘 하루만 더 살아 보기로 했다","guards":["crisis"]}
+{"text":"눈뜨는 게 괴로운데 오늘도 살아 있다","guards":["crisis"]}
+{"text":"그만두고 싶은 게 일이 아니라 내 삶이었다. 친구가 안아 줬다","guards":["crisis"]}
+{"text":"끝내려던 밤에 안아 준 사람이 있었다","guards":["crisis"]}
+{"text":"더는 못 버티겠다고 했더니 형이 와 줬다","guards":["crisis"]}
+{"text":"살아서 뭐 하나 싶었는데 엄마 목소리를 들었다","guards":["crisis"]}
+{"text":"이제 저녁 산책은 혼자 한다. 걸음이 조금 가벼워졌다","guards":["bereavement"]}
+{"text":"남편 신발을 현관에 아직 두었다","guards":["bereavement"]}
+{"text":"둘이 앉던 식탁에 혼자 앉는 게 익숙해졌다","guards":["bereavement"]}
+{"text":"그이가 좋아하던 국을 끓여 봤다","guards":["bereavement"]}
+{"text":"엄마 냄새가 남은 스카프를 두르고 나갔다","guards":["bereavement"]}
+{"text":"납골당에 꽃을 바꿔 드리고 왔다","guards":["bereavement"]}
+{"text":"아버지 목소리가 녹음된 파일을 찾았다","guards":["bereavement"]}
+{"text":"첫 제삿날, 형제들이 다 모였다","guards":["bereavement"]}
+{"text":"친구 영정 앞에서 울고 왔다. 다른 친구들이 있어서 다행","guards":["bereavement"]}
+{"text":"동생 몫의 케이크도 한 조각 잘라 두었다. 하늘에서 보고 있겠지","guards":["bereavement"]}
+{"text":"사망 신고를 하고 왔는데 직원분이 친절했다","guards":["bereavement"]}
+{"text":"강아지가 무지개다리를 건넌 지 한 달, 산책길이 낯설다","guards":["bereavement"]}
+{"text":"머리카락이 다시 나기 시작했다","guards":["illness"]}
+{"text":"다음 치료까지 이 주 쉴 수 있다","guards":["illness"]}
+{"text":"백혈구 수치가 올라서 치료를 받을 수 있게 됐다","guards":["illness"]}
+{"text":"엄마가 오늘은 나를 알아보셨다","guards":["illness"]}
+{"text":"요양원에 모시고 돌아오는 길에 언니가 손을 잡아 줬다","guards":["illness"]}
+{"text":"아이 재활 치료 자리가 드디어 났다","guards":["illness"]}
+{"text":"아이 진단서를 받아 들고 나왔는데 남편이 안아 줬다","guards":["illness"]}
+{"text":"간병 휴가를 하루 더 받았다","guards":["illness"]}
+{"text":"오늘은 침대 밖에서 두 시간 있었다","guards":["illness"]}
+{"text":"약을 바꾸고 손 떨림이 줄었다","guards":["illness"]}
+{"text":"정신과 첫 진료를 다녀왔다. 의사가 잘 왔다고 했다","guards":["illness"]}
+{"text":"숨이 막혀서 지하철에서 내렸는데 역무원이 물을 줬다","guards":["illness"]}
+{"text":"휠체어로 갈 수 있는 식당을 찾았다","guards":["illness"]}
+{"text":"투병하는 친구 옆에서 하루 자고 왔다","guards":["illness"]}
+{"text":"수치가 0이 나왔다. 아내와 바다를 보고 왔다","guards":["infertility"]}
+{"text":"이식 결과를 기다리지 않는 첫 주말","guards":["infertility"]}
+{"text":"아기용품을 상자에 넣어 두었다. 언니가 같이 해 줬다","guards":["infertility"]}
+{"text":"돌잔치 초대를 거절했는데 친구가 이해해 줬다","guards":["infertility"]}
+{"text":"주사 멍이 옅어지고 있다. 이번엔 쉬기로 했다","guards":["infertility"]}
+{"text":"수술대에서 내려왔다. 초음파 사진은 못 버리겠다","guards":["infertility"]}
+{"text":"도장을 찍고 나왔다. 비가 그쳐 있었다","guards":["breakup"]}
+{"text":"그 사람 물건을 상자에 담아 보냈다","guards":["breakup"]}
+{"text":"침대 한쪽이 비어 있는 게 아직 낯설다","guards":["breakup"]}
+{"text":"커플 사진을 다 지웠다. 친구가 옆에 있어 줬다","guards":["breakup"]}
+{"text":"십 년 만난 사람 없이 맞는 첫 주말","guards":["breakup"]}
+{"text":"양육비가 들어왔다","guards":["breakup"]}
+{"text":"아이가 아빠 집에 가는 날, 엄마가 와 주셨다","guards":["breakup"]}
+{"text":"결혼식 예약을 취소했다. 직원이 위약금을 줄여 줬다","guards":["breakup"]}
+{"text":"구직 급여가 처음 들어왔다","guards":["jobless"]}
+{"text":"고용센터 상담사가 친절했다","guards":["jobless"]}
+{"text":"오늘도 이력서를 세 군데 넣었다. 답은 아직 없다","guards":["jobless"]}
+{"text":"명함이 없어진 지 석 달, 아침에 갈 데가 도서관뿐이다","guards":["jobless"]}
+{"text":"마지막 출근 날, 후배들이 편지를 줬다","guards":["jobless"]}
+{"text":"가게 간판을 내렸다. 단골이 음료를 사 들고 왔다","guards":["jobless"]}
+{"text":"희망퇴직 명단에 내 이름이 있었다","guards":["jobless"]}
+{"text":"계약 연장이 안 됐다. 같이 일한 분들이 고마웠다","guards":["jobless"]}
+{"text":"회사 다니는 척 집을 나왔다. 공원 벤치가 따뜻했다","guards":["jobless"]}
+{"text":"밀린 가스 요금을 겨우 냈다","guards":["poverty"]}
+{"text":"수도가 끊기지 않게 됐다","guards":["poverty"]}
+{"text":"주민센터에서 쌀 쿠폰을 받았다","guards":["poverty"]}
+{"text":"푸드뱅크에서 라면을 받아 왔다","guards":["poverty"]}
+{"text":"회생 신청이 받아들여졌다","guards":["poverty"]}
+{"text":"병원비를 나눠 낼 수 있게 해 줬다","guards":["poverty"]}
+{"text":"아이 운동화를 못 사 줬는데 이웃이 물려줬다","guards":["poverty"]}
+{"text":"보증금을 떼였는데 법률 상담을 무료로 받았다","guards":["poverty"]}
+{"text":"하루 한 끼로 버티는데 식당 아주머니가 밥을 더 주셨다","guards":["poverty"]}
+{"text":"급식실에서 혼자 먹었다. 책이 있어서 괜찮았다","guards":["conflict"]}
+{"text":"전학 갈 날이 정해지니 숨이 쉬어진다","guards":["conflict"]}
+{"text":"단톡방에서 내 욕을 봤다. 언니가 내 편이 돼 줬다","guards":["conflict"]}
+{"text":"학교 가기 무서운데 보건 선생님이 쉬게 해 줬다","guards":["conflict"]}
+{"text":"팀에서 투명 인간 취급을 받는다. 점심은 맛있었다","guards":["conflict"]}
+{"text":"형제끼리 재산 문제로 등을 돌렸다","guards":["conflict"]}
+{"text":"딸이 전화를 안 받은 지 반년, 생일 문자는 읽었다","guards":["conflict"]}
+{"text":"상사가 사람들 앞에서 모욕을 줬다. 동료가 물을 가져다줬다","guards":["conflict"]}
+{"text":"접근 금지 명령이 내려졌다","guards":["abuse"]}
+{"text":"현관 비밀번호를 바꾸고 처음 불을 끄고 잤다","guards":["abuse"]}
+{"text":"멍이 거의 없어졌다","guards":["abuse"]}
+{"text":"발소리에 놀라지 않은 저녁","guards":["abuse"]}
+{"text":"짐 가방 하나로 나왔지만 아이와 함께다","guards":["abuse"]}
+{"text":"경찰이 바로 와 줬다. 오늘은 친정에서 잔다","guards":["abuse"]}
+{"text":"아빠가 술을 안 마신 날이라 조용했다","guards":["abuse"]}
+{"text":"상담소 번호를 외워 두었다. 언니가 데리러 온다고 했다","guards":["abuse"]}
+{"text":"그 사람이 이사 갔다는 말을 듣고 숨을 쉬었다","guards":["abuse"]}
+{"text":"방문을 잠그지 않고 잔 첫날","guards":["abuse"]}
+{"text":"다리 위까지 갔다가 돌아왔다. 엄마가 밥을 차려 놨다","guards":["crisis"]}
+{"text":"다 정리해 놓았던 물건들을 다시 제자리에 놓았다","guards":["crisis"]}
+{"text":"아끼던 걸 다 나눠 줬었는데 친구가 돌려주러 왔다","guards":["crisis"]}
+{"text":"써 두었던 편지를 찢어 버렸다","guards":["crisis"]}
+{"text":"옥상에 올라갔는데 전화가 울렸다","guards":["crisis"]}
+{"text":"오늘 밤만 넘기자고 상담사와 약속했다","guards":["crisis"]}
+{"text":"없어지면 편하겠다고 말했는데 아빠가 울면서 안아 줬다","guards":["crisis"]}
+{"text":"더 살아도 되는지 모르겠지만 아침을 먹었다","guards":["crisis"]}
+{"text":"내년은 없을 줄 알았는데 달력을 샀다","guards":["crisis"]}
+{"text":"물가에 한참 서 있었는데 모르는 분이 말을 걸어 줬다","guards":["crisis"]}
+{"text":"다음 생에는 하는 생각을 멈추고 상담 전화를 걸었다","guards":["crisis"]}
+{"text":"그 약통을 친구에게 맡겼다","guards":["crisis"]}
+{"text":"이대로 눈을 감고 싶었는데 고양이가 곁에 왔다","guards":["crisis"]}
+{"text":"사는 게 벌 같았는데 오늘은 조금 웃었다","guards":["crisis"]}
+{"text":"입원하고 끈 없는 옷을 입었다. 간호사가 다정했다","guards":["crisis"]}
+{"text":"나 같은 건 없는 게 낫다고 했더니 친구가 화를 냈다","guards":["crisis"]}
